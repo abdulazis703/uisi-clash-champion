@@ -158,3 +158,12 @@ WITH CHECK (bucket_id = 'participant-photos');
 -- -----------------------------------------------------------------------------
 INSERT INTO audit_log (pelaku, aksi, detail)
 VALUES ('SYSTEM', 'SEED_INIT', 'Sistem di-seed dengan 10 prodi UISI, 25 peserta testing panitia beserta foto, dan Babak 1 (seleksi 2 terbaik per prodi)');
+
+-- -----------------------------------------------------------------------------
+-- 10. RESET SERIAL SEQUENCES (Wajib setelah INSERT ID eksplisit agar + Tambah Ronde dll aman)
+-- -----------------------------------------------------------------------------
+SELECT setval(pg_get_serial_sequence('prodi', 'id'), coalesce(max(id), 1)) FROM prodi;
+SELECT setval(pg_get_serial_sequence('accounts', 'id'), coalesce(max(id), 1)) FROM accounts;
+SELECT setval(pg_get_serial_sequence('participants', 'id'), coalesce(max(id), 1)) FROM participants;
+SELECT setval(pg_get_serial_sequence('babak', 'id'), coalesce(max(id), 1)) FROM babak;
+SELECT setval(pg_get_serial_sequence('rounds', 'id'), coalesce(max(id), 1)) FROM rounds;

@@ -12,6 +12,7 @@ import {
   Trash2,
   Sliders,
 } from 'lucide-react';
+import SupabaseStatusBadge from '../components/SupabaseStatusBadge';
 import {
   getAllBabak,
   getRoundsByBabak,
@@ -203,7 +204,8 @@ export default function KunciJawabanSuperadmin() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <SupabaseStatusBadge compact />
             <span className="text-xs text-muted font-headline uppercase">PIN:</span>
             <input
               type="password"

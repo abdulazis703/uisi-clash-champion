@@ -166,6 +166,7 @@ const localState = {
     2: '18,5',
     3: '-7',
   },
+  standings: {},
   attempts: committeeParticipants
     .map((p, idx) => {
       if (idx >= 22) return null;
@@ -505,6 +506,13 @@ export async function finalizeRound(pin, roundId) {
   const totalLolos = rows.filter((r) => r.lolos).length;
   const totalDeathmatch = rows.length - totalLolos;
 
+  // Save standings for eligibility check in subsequent babak
+  const babakStanding = {};
+  for (const r of rows) {
+    babakStanding[r.participant_id] = r.lolos ? 'lolos' : targetRound.babak_id === 1 ? 'deathmatch' : 'gugur';
+  }
+  localState.standings[targetRound.babak_id] = babakStanding;
+
   localState.auditLogs.unshift({
     id: Date.now(),
     waktu: new Date().toISOString(),
@@ -724,7 +732,7 @@ export async function getActiveRound() {
   if (isConfigured) {
     const { data, error } = await supabase
       .from('rounds')
-      .select('*, babak:babak_id(id, nama, tipe, aturan_seleksi)')
+      .select('*, babak:babak_id(id, urutan, nama, tipe, asal_peserta, aturan_seleksi)')
       .eq('status', 'aktif')
       .order('urutan', { ascending: true })
       .limit(1)
@@ -735,13 +743,131 @@ export async function getActiveRound() {
       return {
         ...data,
         babak_nama: data.babak?.nama || data.nama,
+        babak_urutan: data.babak?.urutan || 1,
+        asal_peserta: data.babak?.asal_peserta || 'semua',
       };
     }
   }
 
   const r = getLocalActiveRound();
   const b = getLocalBabakForRound(r);
-  return { ...r, babak_nama: b.nama };
+  return {
+    ...r,
+    babak_nama: b.nama,
+    babak_urutan: b.urutan,
+    asal_peserta: b.asal_peserta || 'semua',
+  };
+}
+
+/**
+ * Checks participant eligibility for current babak/round (PRD L-07)
+ * and final qualification status (PRD P6)
+ */
+export async function getParticipantEligibility(participantId, round) {
+  if (!participantId || !round) {
+    return { eligible: true, finalStatus: null, message: null };
+  }
+
+  const asal = round.asal_peserta || 'semua';
+
+  if (isConfigured) {
+    // Check final status of current round if finalized
+    let finalStatus = null;
+    if (round.final_at) {
+      const { data: q } = await supabase
+        .from('qualifications')
+        .select('lolos')
+        .eq('round_id', round.id)
+        .eq('participant_id', participantId)
+        .maybeSingle();
+      if (q) {
+        finalStatus = q.lolos ? 'lolos' : round.babak_urutan === 1 ? 'deathmatch' : 'gugur';
+      }
+    }
+
+    if (asal === 'semua') {
+      return { eligible: true, finalStatus, message: null };
+    }
+
+    // Check standing from Babak 1 (for Death Match) or previous babak (for Babak 2 / Final)
+    const { data: stList } = await supabase
+      .from('standings')
+      .select('babak_id, status')
+      .eq('unit_id', participantId)
+      .order('babak_id', { ascending: false })
+      .limit(1);
+
+    const prevStatus = stList?.[0]?.status;
+    if (!prevStatus) {
+      return { eligible: true, finalStatus, message: null };
+    }
+
+    if (asal === 'gagal') {
+      const eligible = prevStatus === 'deathmatch' || prevStatus === 'gugur';
+      return {
+        eligible,
+        finalStatus,
+        message: eligible
+          ? null
+          : 'Kamu sudah lolos dari babak sebelumnya. Tunggu pengumuman babak berikutnya',
+      };
+    }
+
+    if (asal === 'lolos') {
+      const eligible = prevStatus === 'lolos';
+      return {
+        eligible,
+        finalStatus,
+        message: eligible ? null : 'Kamu tidak ikut babak ini',
+      };
+    }
+
+    return { eligible: true, finalStatus, message: null };
+  }
+
+  // Local fallback
+  let finalStatus = null;
+  if (round.final_at) {
+    const curStanding = localState.standings[round.babak_id];
+    if (curStanding && curStanding[participantId]) {
+      finalStatus = curStanding[participantId];
+    }
+  }
+
+  if (asal === 'semua') {
+    return { eligible: true, finalStatus, message: null };
+  }
+
+  // Look at Babak 1 (or previous babak) standings
+  const prevBabakId = round.babak_id > 1 ? round.babak_id - 1 : 1;
+  const prevStanding = localState.standings[prevBabakId] || localState.standings[1];
+  if (!prevStanding) {
+    // If not yet finalized in local preview, allow access
+    return { eligible: true, finalStatus, message: null };
+  }
+
+  const prevStatus = prevStanding[participantId];
+  if (asal === 'gagal') {
+    const eligible = prevStatus === 'deathmatch' || prevStatus === 'gugur';
+    return {
+      eligible,
+      finalStatus,
+      message: eligible
+        ? null
+        : 'Kamu sudah lolos dari babak sebelumnya. Tunggu pengumuman babak berikutnya',
+    };
+  }
+
+  if (asal === 'lolos') {
+    const eligible = prevStatus === 'lolos';
+    return {
+      eligible,
+      finalStatus,
+      message: eligible ? null : 'Kamu tidak ikut babak ini',
+    };
+  }
+
+  return { eligible: true, finalStatus, message: null };
 }
 
 export async function getParticipants() {
@@ -859,6 +985,9 @@ export function subscribeToArena({ onRoundUpdate, onAttemptUpdate, onQualificati
 
   const channel = supabase
     .channel('arena-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'babak' }, (payload) => {
+      if (onRoundUpdate) onRoundUpdate(payload.new);
+    })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'rounds' }, (payload) => {
       if (onRoundUpdate) onRoundUpdate(payload.new);
     })
@@ -866,6 +995,9 @@ export function subscribeToArena({ onRoundUpdate, onAttemptUpdate, onQualificati
       if (onAttemptUpdate) onAttemptUpdate(payload.new);
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'qualifications' }, (payload) => {
+      if (onQualificationUpdate) onQualificationUpdate(payload.new);
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'standings' }, (payload) => {
       if (onQualificationUpdate) onQualificationUpdate(payload.new);
     })
     .subscribe();

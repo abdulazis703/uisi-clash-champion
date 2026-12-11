@@ -5,6 +5,7 @@ import PerhatikanLayar from './peserta/PerhatikanLayar';
 import IsiJawaban from './peserta/IsiJawaban';
 import PopupHasilBenar from './peserta/PopupHasilBenar';
 import PopupHasilSalah from './peserta/PopupHasilSalah';
+import StatusAkhir from './peserta/StatusAkhir';
 import Pembuka from './display/Pembuka';
 import TimerDisplay from './display/TimerDisplay';
 import LeaderboardLive from './display/LeaderboardLive';
@@ -39,6 +40,7 @@ const SCREENS = [
   { id: 'p4', label: 'P4: Isi Jawaban (Keypad)', group: 'peserta', icon: Smartphone },
   { id: 'p5-ok', label: 'P5: Pop-up Benar', group: 'peserta', icon: Sparkles },
   { id: 'p5-err', label: 'P5: Pop-up Salah', group: 'peserta', icon: Smartphone },
+  { id: 'p6', label: 'P6: Status Akhir (Lolos/Deathmatch)', group: 'peserta', icon: Smartphone },
   { id: 'a2', label: 'A2: Kontrol Langsung Admin', group: 'admin', icon: Settings },
   { id: 's1', label: 'S1: Kunci Jawaban Superadmin', group: 'superadmin', icon: Shield },
 ];
@@ -251,6 +253,9 @@ export default function App() {
             <IsiJawaban participant={loggedInParticipant} />
             <PopupHasilSalah remainingSeconds={35} onClose={() => setActiveScreen('p4')} />
           </div>
+        )}
+        {activeScreen === 'p6' && (
+          <StatusAkhir participant={loggedInParticipant} status="lolos" roundName="Symphonic Math • Ronde 1" />
         )}
         {activeScreen === 'd1' && <Pembuka />}
         {activeScreen === 'd2' && <TimerDisplay />}

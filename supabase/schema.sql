@@ -472,29 +472,51 @@ BEGIN
     RAISE EXCEPTION 'Batas percobaan untuk ronde ini sudah habis';
   END IF;
 
-  v_clean_nilai := trim(replace(p_nilai, ',', '.'));
-
-  IF v_clean_nilai !~ '^-?\d+(\.\d+)?$' THEN
-    RAISE EXCEPTION 'Jawaban harus berupa angka';
-  END IF;
-
-  IF NOT v_round.boleh_negatif AND v_clean_nilai ~ '^-' THEN
-    RAISE EXCEPTION 'Jawaban tidak boleh bertanda minus';
-  END IF;
-
-  IF NOT v_round.boleh_desimal AND v_clean_nilai ~ '\.' THEN
-    RAISE EXCEPTION 'Jawaban harus berupa bilangan bulat';
-  END IF;
-
-  v_nilai_num := v_clean_nilai::DOUBLE PRECISION;
-
   SELECT * INTO v_secret FROM round_secrets WHERE round_id = p_round_id;
   IF v_secret.round_id IS NULL THEN
     RAISE EXCEPTION 'Kunci jawaban belum disetel oleh panitia';
   END IF;
 
-  v_selisih_e6 := round(abs(v_nilai_num - v_secret.kunci_num) * 1000000)::BIGINT;
-  v_benar := (v_selisih_e6 = 0);
+  IF v_round.jenis_jawaban = 'angka' THEN
+    v_clean_nilai := trim(replace(p_nilai, ',', '.'));
+
+    IF v_clean_nilai !~ '^-?\d+(\.\d+)?$' THEN
+      RAISE EXCEPTION 'Jawaban harus berupa angka';
+    END IF;
+
+    IF NOT v_round.boleh_negatif AND v_clean_nilai ~ '^-' THEN
+      RAISE EXCEPTION 'Jawaban tidak boleh bertanda minus';
+    END IF;
+
+    IF NOT v_round.boleh_desimal AND v_clean_nilai ~ '\.' THEN
+      RAISE EXCEPTION 'Jawaban harus berupa bilangan bulat';
+    END IF;
+
+    v_nilai_num := v_clean_nilai::DOUBLE PRECISION;
+    v_selisih_e6 := round(abs(v_nilai_num - v_secret.kunci_num) * 1000000)::BIGINT;
+    v_benar := (v_selisih_e6 = 0);
+
+  ELSIF v_round.jenis_jawaban = 'huruf' THEN
+    v_clean_nilai := upper(trim(p_nilai));
+    IF v_clean_nilai !~ '^[A-E]$' THEN
+      RAISE EXCEPTION 'Jawaban pilihan ganda harus berupa huruf A sampai E';
+    END IF;
+    v_nilai_num := NULL;
+    v_benar := (v_clean_nilai = upper(trim(v_secret.kunci)));
+    v_selisih_e6 := CASE WHEN v_benar THEN 0 ELSE 1000000 END;
+
+  ELSE
+    -- Jenis jawaban 'kata' (Babak 2 Pos Pelangi): abaikan huruf besar, spasi berlebih, tanda baca
+    v_clean_nilai := lower(regexp_replace(trim(p_nilai), '[^a-zA-Z0-9\s]', '', 'g'));
+    v_clean_nilai := regexp_replace(v_clean_nilai, '\s+', ' ', 'g');
+    v_nilai_num := NULL;
+    v_benar := EXISTS (
+      SELECT 1
+      FROM unnest(string_to_array(v_secret.kunci, ',')) AS var_kunci
+      WHERE lower(regexp_replace(regexp_replace(trim(var_kunci), '[^a-zA-Z0-9\s]', '', 'g'), '\s+', ' ', 'g')) = v_clean_nilai
+    );
+    v_selisih_e6 := CASE WHEN v_benar THEN 0 ELSE 1000000 END;
+  END IF;
 
   IF v_round.mulai_at IS NOT NULL THEN
     v_ms_sejak_buka := greatest(0, floor(extract(epoch from (v_now - v_round.mulai_at)) * 1000)::INTEGER);
@@ -721,6 +743,12 @@ BEGIN
         WHEN status = 'aktif' THEN 'draft'
         ELSE status
       END;
+
+    -- Sinkronkan status babak aktif
+    IF v_round.babak_id IS NOT NULL THEN
+      UPDATE babak
+      SET status = CASE WHEN id = v_round.babak_id THEN 'aktif' ELSE 'draft' END;
+    END IF;
   ELSIF p_action = 'buka' THEN
     SELECT count(*) INTO v_attempt_count FROM attempts WHERE round_id = p_round_id;
     IF v_round.mulai_at IS NULL OR v_attempt_count = 0 THEN
@@ -1113,3 +1141,35 @@ BEGIN
   RETURN coalesce(v_result, '{}'::jsonb);
 END;
 $$;
+
+-- =============================================================================
+-- SUPABASE REALTIME & PERMISSIONS (Untuk setup database dari 0)
+-- =============================================================================
+DO $$
+DECLARE
+  t TEXT;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['babak', 'rounds', 'attempts', 'qualifications', 'standings', 'audit_log'] LOOP
+    BEGIN
+      EXECUTE format('ALTER PUBLICATION supabase_realtime ADD TABLE %I', t);
+    EXCEPTION WHEN duplicate_object THEN
+      NULL;
+    END;
+  END LOOP;
+END;
+$$;
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON prodi, participants, babak, rounds, teams, team_members, pos, pos_runs, attempts, standings, qualifications, settings, audit_log TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION verify_pin(TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION save_round_key(TEXT, INTEGER, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION submit_answer(INTEGER, TEXT, INTEGER, TEXT, TEXT, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION finalize_round(TEXT, INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION admin_control_round(TEXT, INTEGER, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION get_display_leaderboard(INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION admin_manual_submit(TEXT, INTEGER, INTEGER, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION admin_release_participant(TEXT, INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION toggle_practice_mode(TEXT, BOOLEAN) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION manage_round(TEXT, INTEGER, TEXT, INTEGER, TEXT, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION update_babak_config(TEXT, INTEGER, TEXT, INTEGER, INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION get_superadmin_round_keys(TEXT, INTEGER) TO anon, authenticated;

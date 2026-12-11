@@ -3,7 +3,13 @@ import { RotateCcw, History, ChevronDown, ChevronUp, Send, Delete, AlertCircle }
 import Avatar from '../components/Avatar';
 import PopupHasilBenar from './PopupHasilBenar';
 import PopupHasilSalah from './PopupHasilSalah';
-import { submitAnswer, getActiveRound } from '../lib/api';
+import StatusAkhir from './StatusAkhir';
+import {
+  submitAnswer,
+  getActiveRound,
+  getParticipantEligibility,
+  subscribeToArena,
+} from '../lib/api';
 
 export default function IsiJawaban({
   participant = {
@@ -35,20 +41,29 @@ export default function IsiJawaban({
   const [popupMeta, setPopupMeta] = useState({ rank: 1, waktu: '12,48' });
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [eligibility, setEligibility] = useState({ eligible: true, finalStatus: null, message: null });
+
+  const syncRoundAndEligibility = async () => {
+    try {
+      const r = await getActiveRound();
+      if (r) {
+        setRound((prev) => ({ ...prev, ...r }));
+        const elig = await getParticipantEligibility(participant.id, r);
+        setEligibility(elig);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
-    async function fetchRound() {
-      try {
-        const r = await getActiveRound();
-        if (r) {
-          setRound((prev) => ({ ...prev, ...r }));
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    }
-    fetchRound();
-  }, []);
+    syncRoundAndEligibility();
+    const unsub = subscribeToArena({
+      onRoundUpdate: () => syncRoundAndEligibility(),
+      onQualificationUpdate: () => syncRoundAndEligibility(),
+    });
+    return () => unsub();
+  }, [participant.id]);
 
   const handleKeyPress = (char) => {
     setErrorMessage('');
@@ -119,6 +134,28 @@ export default function IsiJawaban({
       setIsSubmitting(false);
     }
   };
+
+  // Lock keypad & show P6 StatusAkhir if participant is not eligible (PRD L-07) or round is finalized
+  if (!eligibility.eligible) {
+    return (
+      <StatusAkhir
+        participant={participant}
+        status={eligibility.message?.includes('lolos') ? 'lolos' : 'tidak_ikut'}
+        customMessage={eligibility.message}
+        roundName={`${round.babak_nama || 'Babak'} • ${round.nama || 'Ronde 1'}`}
+      />
+    );
+  }
+
+  if (round.final_at && eligibility.finalStatus) {
+    return (
+      <StatusAkhir
+        participant={participant}
+        status={eligibility.finalStatus}
+        roundName={`${round.babak_nama || 'Babak'} • ${round.nama || 'Ronde 1'}`}
+      />
+    );
+  }
 
   return (
     <div

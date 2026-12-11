@@ -11,7 +11,9 @@ import {
   Radio,
 } from 'lucide-react';
 import Avatar from '../components/Avatar';
+import SupabaseStatusBadge from '../components/SupabaseStatusBadge';
 import {
+  getAllBabak,
   getActiveRound,
   getRoundsByBabak,
   getParticipants,
@@ -39,6 +41,8 @@ export default function KontrolLangsung() {
     mode_lolos: 'per_prodi',
     final_at: null,
   });
+  const [babakList, setBabakList] = useState([]);
+  const [selectedBabakId, setSelectedBabakId] = useState(1);
   const [babakRounds, setBabakRounds] = useState([]);
   const [participants, setParticipants] = useState([]);
   const [isPractice, setIsPractice] = useState(false);
@@ -47,16 +51,23 @@ export default function KontrolLangsung() {
   const [manualPartId, setManualPartId] = useState('');
   const [manualNilai, setManualNilai] = useState('');
 
-  const loadData = async () => {
+  const loadData = async (targetBabakId = null) => {
     try {
-      const active = await getActiveRound();
+      const [allBabak, active, parts] = await Promise.all([
+        getAllBabak(),
+        getActiveRound(),
+        getParticipants(),
+      ]);
+      setBabakList(allBabak);
+      setParticipants(parts);
+
       if (active) {
         setRound(active);
-        const rList = await getRoundsByBabak(active.babak_id || 1);
-        setBabakRounds(rList);
       }
-      const parts = await getParticipants();
-      setParticipants(parts);
+      const bId = targetBabakId ?? active?.babak_id ?? 1;
+      setSelectedBabakId(bId);
+      const rList = await getRoundsByBabak(bId);
+      setBabakRounds(rList);
     } catch (err) {
       console.error(err);
     }
@@ -66,13 +77,26 @@ export default function KontrolLangsung() {
     loadData();
 
     const unsubscribe = subscribeToArena({
-      onRoundUpdate: (newRound) => setRound(newRound),
-      onAttemptUpdate: () => loadData(),
-      onQualificationUpdate: () => loadData(),
+      onRoundUpdate: (newRound) => {
+        setRound((prev) => ({ ...prev, ...newRound }));
+        loadData();
+      },
+      onAttemptUpdate: () => loadData(selectedBabakId),
+      onQualificationUpdate: () => loadData(selectedBabakId),
     });
 
     return () => unsubscribe();
   }, []);
+
+  const handleSelectBabak = async (babakId) => {
+    setSelectedBabakId(babakId);
+    try {
+      const rList = await getRoundsByBabak(babakId);
+      setBabakRounds(rList);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   const handleRoundAction = async (action, targetRoundId = round.id) => {
     try {
@@ -87,7 +111,7 @@ export default function KontrolLangsung() {
           : `Aksi ${action} berhasil dilakukan`
       );
       setTimeout(() => setActionMsg(''), 3500);
-      await loadData();
+      await loadData(action === 'aktifkan' ? res.round?.babak_id : selectedBabakId);
     } catch (err) {
       alert(err.message);
     }
@@ -241,12 +265,8 @@ export default function KontrolLangsung() {
             <span className="text-[10px]">Ubah</span>
           </button>
 
-          <div className="p-2.5 rounded-xl bg-black-700 border border-line flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-red-500" />
-              <span className="font-headline text-[10px] uppercase text-muted">Supabase RT</span>
-            </div>
-            <span className="font-headline text-[10px] text-ok">TERHUBUNG</span>
+          <div className="flex justify-center">
+            <SupabaseStatusBadge compact />
           </div>
         </div>
       </aside>
@@ -273,10 +293,7 @@ export default function KontrolLangsung() {
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 px-3 py-1 rounded-lg bg-black-700 border border-line">
-              <span className="w-2 h-2 rounded-full bg-ok" />
-              <span className="text-xs text-text">Realtime SSE/RT Aktif</span>
-            </div>
+            <SupabaseStatusBadge />
             <div className="flex items-center gap-2">
               <input
                 type="password"
@@ -389,20 +406,47 @@ export default function KontrolLangsung() {
             </div>
           </div>
 
-          {/* Quick Round Switcher Card (PRD L-12) */}
+          {/* Quick Babak & Round Switcher Card (PRD L-12) */}
           <div className="rounded-2xl backdrop-blur-md bg-[#141012]/80 border border-[#3A2A2D] p-5 flex flex-col gap-3 shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
               <div>
                 <h2 className="font-headline text-base uppercase text-text tracking-wide">
-                  Daftar Ronde · {round.babak_nama || 'Babak Aktif'}
+                  Pindah Babak & Daftar Ronde
                 </h2>
                 <p className="text-[11px] text-muted">
-                  Pilih ronde yang akan dijalankan. Mengaktifkan ronde otomatis menutup pengiriman ronde sebelumnya (L-12).
+                  Pilih babak lalu klik <strong className="text-text">Jadikan Aktif</strong> untuk memindahkan seluruh peserta & proyektor ke ronde tersebut (L-12).
                 </p>
               </div>
               <span className="text-[11px] text-muted font-headline uppercase">
                 Total: {babakRounds.length} Ronde
               </span>
+            </div>
+
+            {/* Babak Tabs */}
+            <div className="flex flex-wrap items-center gap-2 pb-1">
+              {babakList.map((b) => {
+                const isSelected = b.id === selectedBabakId;
+                const isBabakAktif = b.id === round.babak_id;
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => handleSelectBabak(b.id)}
+                    className={`px-3.5 py-2 rounded-xl font-headline text-xs uppercase tracking-wider transition-all flex items-center gap-2 ${
+                      isSelected
+                        ? 'bg-red-600 text-white shadow-[0_0_14px_rgba(200,16,46,0.35)]'
+                        : 'bg-black-700/70 text-muted hover:text-text border border-line'
+                    }`}
+                  >
+                    <span>
+                      Babak {b.urutan} · {b.nama}
+                    </span>
+                    {isBabakAktif && (
+                      <span className="w-2 h-2 rounded-full bg-ok inline-block" title="Babak Sedang Aktif" />
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
