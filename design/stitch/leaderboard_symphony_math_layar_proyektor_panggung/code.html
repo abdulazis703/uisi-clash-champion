@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-high":"#322729","on-primary-container":"#ffdad8","on-secondary-container":"#ffdcd9","surface-container-lowest":"#140c0e","tertiary":"#ffb3b5","surface-dim":"#1a1113","secondary-fixed":"#ffdad7","on-primary":"#680011","primary-fixed-dim":"#ffb3b1","on-secondary-fixed-variant":"#930015","background":"#1a1113","tertiary-container":"#b63545","on-primary-fixed-variant":"#92001c","tertiary-fixed":"#ffdada","on-background":"#f0dee0","on-error":"#690005","on-surface-variant":"#e5bdbb","inverse-on-surface":"#382e2f","on-tertiary-fixed-variant":"#8c132a","surface-tint":"#ffb3b1","on-error-container":"#ffdad6","inverse-surface":"#f0dee0","surface":"#1a1113","primary-fixed":"#ffdad8","on-surface":"#f0dee0","secondary-fixed-dim":"#ffb3ae","inverse-primary":"#bf0229","on-primary-fixed":"#410007","on-secondary":"#68000b","secondary-container":"#cd0121","surface-container-low":"#22191b","surface-variant":"#3d3234","on-tertiary":"#680018","on-secondary-fixed":"#410004","primary-container":"#c8102e","primary":"#ffb3b1","surface-container-highest":"#3d3234","outline":"#ac8887","error-container":"#93000a","outline-variant":"#5c403f","tertiary-fixed-dim":"#ffb3b5","surface-container":"#271d1f","on-tertiary-container":"#ffdada","on-tertiary-fixed":"#40000c","secondary":"#ffb3ae","surface-bright":"#413638","error":"#ffb4ab"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.5rem","space-xl":"2.5rem",margin:"2rem","margin-mobile":"1rem","space-md":"1rem",gutter:"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"0.75rem"},fontFamily:{"headline-timer-mobile":["Oswald"],"label-ui":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-md":["Oswald"],"body-md":["Plus Jakarta Sans"],"headline-timer":["Oswald"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Oswald"],"label-caps":["Oswald"],"headline-lg":["Oswald"],"display-arena-mobile":["Oswald"],"display-arena":["Oswald"],"tabular-numeric":["Oswald"]},fontSize:{"headline-timer-mobile":["36px",{lineHeight:"44px",letterSpacing:"0.05em",fontWeight:"700"}],"label-ui":["14px",{lineHeight:"20px",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"0.01em",fontWeight:"600"}],"body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],"headline-timer":["56px",{lineHeight:"64px",letterSpacing:"0.05em",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"500"}],"headline-sm":["18px",{lineHeight:"26px",letterSpacing:"0.02em",fontWeight:"600"}],"label-caps":["13px",{lineHeight:"18px",letterSpacing:"0.08em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"0.02em",fontWeight:"600"}],"display-arena-mobile":["44px",{lineHeight:"52px",letterSpacing:"0.02em",fontWeight:"700"}],"display-arena":["72px",{lineHeight:"80px",letterSpacing:"0.02em",fontWeight:"700"}],"tabular-numeric":["28px",{lineHeight:"34px",letterSpacing:"0.04em",fontWeight:"700"}]}}}}</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md select-none overflow-hidden min-h-screen relative"><div class="pointer-events-none fixed inset-x-0 top-0 h-48 bg-gradient-to-b from-primary-container/20 to-transparent blur-3xl z-0"></div><div class="pointer-events-none fixed inset-x-0 bottom-0 h-48 bg-gradient-to-t from-primary-container/20 to-transparent blur-3xl z-0"></div><main class="relative z-10 w-full min-h-screen flex flex-col justify-between"><div class="flex flex-col w-full px-6 py-4 max-w-[1920px] mx-auto min-h-screen justify-between relative overflow-hidden select-none">
+<!-- Ambient Stage Glows -->
+<div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[220px] bg-primary-container/25 blur-[120px] rounded-full z-0"></div>
+<div class="pointer-events-none absolute top-1/3 left-10 w-[380px] h-[380px] bg-primary/10 blur-[130px] rounded-full z-0"></div>
+<div class="pointer-events-none absolute bottom-10 right-10 w-[420px] h-[420px] bg-primary-container/15 blur-[140px] rounded-full z-0"></div>
+<!-- Header Section: TV Broadcast Tournament Header -->
+<header class="relative z-10 flex items-center justify-between gap-6 pb-3">
+<!-- Left Emblem & Series Indicator -->
+<div class="flex items-center gap-4 min-w-[280px]">
+<div class="flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-primary-container via-surface-container-high to-surface-container-lowest shadow-xl">
+<span class="font-headline-md text-headline-md text-on-surface tracking-wider">UCC</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-tertiary tracking-widest uppercase">UISI CLASH OF CHAMPIONS 2027</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">SEASON 3</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline uppercase tracking-wider font-semibold">Auditorium Hall Arena • Official Scoreboard</p>
+</div>
+</div>
+<!-- Center Grand Title -->
+<div class="flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-primary-container/20 shadow-inner">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label-caps text-label-caps text-tertiary tracking-widest font-bold">LIVE PANGGUNG ARENA</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg tracking-wider text-on-surface uppercase drop-shadow-md">
+        LEADERBOARD SYMPHONY MATH
+      </h1>
+</div>
+<!-- Right Round Status & Metas -->
+<div class="flex items-center gap-3 min-w-[280px] justify-end">
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">KATEGORI SOAL</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-wide">ALJABAR &amp; KALKULUS</span>
+</div>
+<div class="px-4 py-2 rounded-xl bg-surface-container-high shadow-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">timer</span>
+<div class="flex flex-col leading-none">
+<span class="font-label-caps text-label-caps text-tertiary uppercase">BABAK</span>
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase">RONDE 1</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main 2-Column High Legibility Stage Grid -->
+<main class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-3 w-full my-auto">
+<!-- ================= COLUMN 1 (RANKS 1 - 10) ================= -->
+<section class="flex flex-col gap-1.5 w-full">
+<!-- Column Header -->
+<div class="grid grid-cols-12 items-center px-3 py-1 font-label-caps text-label-caps text-outline uppercase tracking-wider">
+<span class="col-span-1 text-center font-bold">POS</span>
+<span class="col-span-8 pl-4">NAMA KONTESAN &amp; PROGRAM STUDI</span>
+<span class="col-span-3 text-right pr-2">WAKTU EKSEKUSI</span>
+</div>
+<!-- ROW 1 (RANK 1) -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-high shadow-lg relative overflow-hidden group">
+<div class="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-primary via-primary-container to-secondary"></div>
+<div class="col-span-1 flex items-center justify-center">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-on-primary-container shadow-md">
+<span class="font-headline-sm text-headline-sm leading-none font-bold">1</span>
+</div>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-highest shadow">
+<img class="w-full h-full object-cover" data-alt="Close-up broadcast portrait of Nadia Putri, smiling confident female university student wearing dark collegiate blazer, high production arena lighting with soft red background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVfuItT6UtcSFJEedZOgYn3qfHwwTc63EKxZxwJx-vkPdA18QTSSXwqoqoHe96Wku3cLF5PkpKAJSWXyp6kB7zAVgxz4tl7s3r8ekJ923VKRTkRHKeNVxBaSfoH2zuIDk4RE5bFRRiBceAPZcRhilbEzI56hMpG_dFwstDfmeZNq7qiDKtE6uTR9y09Q21qWs7opSEeZypjY73fasyNK2cBttAVKlW_H1oetVQZ6Wm"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Nadia Putri</span>
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Sistem Informasi</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-on-surface text-surface-container-lowest shadow flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">12,48</span>
+<span class="font-label-caps text-label-caps uppercase font-bold text-surface-container-high">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 2 (RANK 2) -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container shadow-md relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 w-1.5 bg-secondary-container"></div>
+<div class="col-span-1 flex items-center justify-center">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container-highest text-secondary shadow">
+<span class="font-headline-sm text-headline-sm leading-none font-bold">2</span>
+</div>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-highest shadow">
+<img class="w-full h-full object-cover" data-alt="Headshot of Bagas Pratama, determined male engineering student in tournament polo, clean stadium stage backlighting with subtle red flares" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATuaTG_q6s8bLAgkGsNAEMr37wnZlPUFhjZeN6EuxwPL-j_klt1TqZDz5D3ASrw_LcMQtO41Qjk0fJiK550-2zOre7E94W8ZlwYFp_0eIBgrjwYxJpILTMqBIhuF0ZeNcay4p97paEg-N8lx6GKwAr9Nz-RATv8SCjLqKiJxxltwgYK9VFlaKpGbY_94d6tHerAaULBh1K99D4CQcj9X0JjXQlzRjgadhpXBXAucKX"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Bagas Pratama</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Teknik Industri</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-on-surface text-surface-container-lowest shadow flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">13,02</span>
+<span class="font-label-caps text-label-caps uppercase font-bold text-surface-container-high">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 3 (RANK 3) -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container shadow-md relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 w-1.5 bg-tertiary-container"></div>
+<div class="col-span-1 flex items-center justify-center">
+<div class="flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container-highest text-tertiary shadow">
+<span class="font-headline-sm text-headline-sm leading-none font-bold">3</span>
+</div>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-highest shadow">
+<img class="w-full h-full object-cover" data-alt="Portrait of Salsa Rahma, focused female student wearing glasses and modern stage badge, vibrant dark arena setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_CKwefAlRW8tqj5csXHdyR0Uan7BfYvjyeRsl-ptfC9u0KouJV46zBuCTmSnJtQby3aq0NULJ4ixLmtQAdeWi_oTw3DZULiBepMOM9STxIIwdeulg4TDiV2DdNsftb4ZK42_hvjewr3qhTzCItadr36KTw6GkTh5s4NSWX2rsyvSJpEoXDj2-dVLFz5_Ufhxc3BlZ7UlRhxfbVtxx9yzO1KkmPivkhliZNc0LKHDb"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Salsa Rahma</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Manajemen</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-on-surface text-surface-container-lowest shadow flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">13,77</span>
+<span class="font-label-caps text-label-caps uppercase font-bold text-surface-container-high">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 4 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">4</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of Ahmad Zaki Pratama, sharp informatics student at competition terminal, high-tech dark stage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy1Tqj-9xOAFAlsP8S-NZCmmXUwj2oZCV8s74MqU3TqCdZOy_ev0Qr1f_Spyp_tbDmU9ay5dgJstxFZjjJ0CWex8JVjjuHbBf7TzWqYDlDQeAv-nVgbJAUmeglcSAq_BZCnETNaoX3lqHb5uvYHTL5luRtT5FeBVYuAP6C939DcYe-61JOmqQ8g-Plzow_HhiSSeKLQtAe5fuL3GvHF4ZWpXDD7ZhB0IhUkWEmg2hE"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Ahmad Zaki Pratama</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Informatika</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">14,15</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 5 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">5</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Male collegiate contestant Fajar Nugroho standing in tournament podium lighting, logistics badge visible" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA23gn7o06J2EaKS4yufM_z_KPzpVWcjwvMpGbepqGm5quEe4w_MaDgZbrkbgTkw7qqyjeNPHWYRlac50Byf09IZD0reY9TuEng5FDyaDkejho7YTPuW654CuiSnmeHs1XgYDXBwkbT33MvzhXvkjUwi2mbXJGtl0NYpVHRczv2knCJU1gosFz_jIsv0LQdtT2tO0prYAKsLBu926EjAaZiOPkeewwdNu1Pwm9GaTHo"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Fajar Nugroho</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Logistik</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">14,80</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 6 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">6</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of Dimas Aditya in dark stadium competition setting, sharp focus and intense expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbdnh31YtePl4WOwbRYYCMcSiWXn_Nd6GefNJlJVqaVeTl3n7SBa1GkREgYlUjRUn8K2Q5aEheLRZqqGG7-9A4D7TOqarHvsBZ5NS_DBfhRroLt3v2upp29GyZiGQ5rxOEdcpojxLRqGYIR1rR2mpa_oeEL_vj02cl16XZo9Xm_24pO6pANvpcXgAgHnOJdKgYgpvnrlIdvoR6a6H2cEo8zavIOUVrAz-9gVrbDncL"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Dimas Aditya</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Akuntansi</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">15,22</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 7 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">7</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Studio portrait of Rania Anindya, creative female design student with headset in championship broadcast hall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy3563BkRVfBjKBKEQS7zggvNoEChYBTTC3Jten__xL8WtRLdjD2Ab8R8Ir7zBCNNujPaYmcyFIQBH1I5SA_F614Kp8xZKarzcRkVugekQSWAVl4C3P7Eg0su3KYt1RmZCVd9xByYq8z7UAUgU7GRPK80ERCa8106qAwDgK_UEM3msQCjT4HZgpFh9aSMW48yikAx9k77Q0jjFlx5SYFKK_-YUzRXOMhRkO7b_sWev"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Rania Anindya</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Desain Komunikasi Visual</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">15,64</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 8 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">8</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Male candidate Kevin Sanjaya in esports stage lighting with dark red atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBenEkSe-iqGNGMDuKKX_B8M1GPRUi_XKR6_r6YDPWYhBA1fEuycdNQABL4LKAXE6qXkgyXASLte9PmRCOUXIVKHFz8KG2lY8rGVpFm5mqE7cZbFAmZMPoK7vT7mcEWR7W05o0ZvKlgbkbonsITRvDS0Wdd6gHy3pcuy1sbfq9_sq6tSRa8_bMT8lB_Q1sJNxns2X7_ynAq67Ps4viXYwKFljbIEE1__B1Q0CQdSDAc"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Kevin Sanjaya</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknologi Informasi</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">16,10</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 9 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">9</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Tiara Maharani business student portrait under dramatic auditorium red spotlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKuQcDUCAWG4DVQveeKI0E5o7LhxvaG2jkxgoyCX_Ef3SU9hRhyRjZi7r03Vtk5lfEH9DvC9QrH89HkqUqB_fRbk6i9uBn_NCnI52T_baRHHd2UgYDfRfKifKbvwqpPjqWwMLxi9UPq_yRC5ywFKJr5VjZzqFuosfcJ7qJlaTRxIncRQT2JXh_HH-6talIIzHYPCGyKi6hpSkIzPnlx41cq3V2SeTZSdvqZ2fHopPo"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Tiara Maharani</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Manajemen Bisnis</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">16,45</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 10 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">10</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Close up of Ilham Ramadhan chemical engineering delegate wearing tournament tag in TV studio stage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVWdMbZy_EZavauVUXaU4EWHgmX2X1EYAW6GyYq4oix8DnyDOEsknUoDjsmtz70tcaz9xHUBeIBuPLZ1y06NRQNZMtbKgOEgZAenF99ZwGu5LAlQICYK1-8uWxHddGzO-NQ7Vrs-6fwGtEyawddM7rIg--wP5tJ-U2Jun24j5qkCqjuVHWVVeUbWHS-LxGv_0rJbJAbNlPkpqiFrmK3Q1XFyfXzn3F-KGMdoMA7b5M"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Ilham Ramadhan</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Kimia</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">17,03</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= COLUMN 2 (RANKS 11 - 20) ================= -->
+<section class="flex flex-col gap-1.5 w-full">
+<!-- Column Header -->
+<div class="grid grid-cols-12 items-center px-3 py-1 font-label-caps text-label-caps text-outline uppercase tracking-wider">
+<span class="col-span-1 text-center font-bold">POS</span>
+<span class="col-span-8 pl-4">NAMA KONTESAN &amp; PROGRAM STUDI</span>
+<span class="col-span-3 text-right pr-2">WAKTU EKSEKUSI</span>
+</div>
+<!-- ROW 11 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">11</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of Farhan Hidayat Islamic economics university student under dark arena rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXlyX9iVPbreBMUG3gxu2O7i_KrNHTxoCwlqp4309hQGJx1OqqmW4ODmWGVP_ZFTooHQz7IQMtinKKmUEHPFXzhryTPwN3LITaCfugAXmAQ72okpziGH7t1OXZKSp8VzZZthyb653e1ltE61Ft41n6Sak7dTM_ajn0PuHYItGhZwA-KdoKoz5BGK2DpslSdXOAj0aNBHBTJBtXWaRs0Wcv4TqD1m-PNt3vr_b0_9CS"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Farhan Hidayat</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Ekonomi Syariah</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">17,55</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 12 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">12</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of Jessica Aurelia female information systems delegate sitting under TV arena lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOD0TVOVqj8BOcUfQv6svRsJn-0lNnBuNO6HT0A10XTHQMmdWB4zJOaopF-aAEFZFsmPj76oQSt_QFiPuW01atyJmgDG7KToDz5lr3KcShFV22Gxx0XsJVRdWdLutie9oaH5rPoy7mGULx0YMj_QW4a6ggyX-TNKblEQhuRYP6Tvt58lnDpK6zfL8tosBHGJioFG7CUsCPrVGEL6JgAHZ1gZ22WWsnp-5tS8L5lP-4"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Jessica Aurelia</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Sistem Informasi</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">18,12</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 13 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">13</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of Bima Sakti young male student focusing intently at tournament console" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgnOzjo7XlqEo4eOHyqSmy5VRHoQ_gitkXzmjZum6iUdhKVrs3i3sBPrmdqpBLRxul-JPPJy_f7hLIINIaEHyDwXpWH1Yyse19YBn8C9phTcy_VSKaMaAGy9fLuuT3xG_Fa4Dd4e3kPuLlXnBeEiRT58xL8ZuywAsWwNcuBzW2TMFMqbAP8iqYQvZP5mCD09Q4tubMN0W1UiZ6_3sH_faPFY5WfdZTcvtjFwj3xuJv"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Bima Sakti</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Informatika</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">18,90</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 14 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">14</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Headshot of Putri Cahyani industrial engineering contestant on TV championship set" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNIYOK2QBUSi1Ke9OyaMlMWXE4xyTbSV4zvZpMDNwz15Mdt81keCUY-aUaJmXp8cIDLC-2mORNxpX-UvQEmXm-aQalnI9i6zzySrizcxbkAwjGAUIiLqhMOPCWlXoKcBw917EFgUdP6ah4PZDsdS3dkE_YlkggBr2kE3EUH_c21Yc6_ZoTPs8B6Cc-uc0CIU2XNILC_Xpa4KueuGP0ZEFoXqlwZFdIPZmZY5q-744Z"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Putri Cahyani</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Industri</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">19,40</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 15 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">15</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of Rizky Kurniawan accounting contestant in dramatic high contrast red arena lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApVzra2rtW8aYXsxMD6BQDLQt3PeCrMS4NzmWHF9jRXrm1zZTEmQHduKvhqJQETrT4T5Uam9megN7LdnK7tUOowOMe69TMaktPyKsBNJSL7fsCI7_c-alatJ4iL5bEN3dkH2yUPGAN58hgKYRaH_9UKfAvvq0MoZflIZpZ6WhBwkNsOIhYcOY9dd89sMuvhOfpuowWHntnxBOdsTkqmzvOGFTZliNEv6repgYLxA5M"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Rizky Kurniawan</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Akuntansi</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">20,15</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 16 -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline font-bold">16</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of Maya Salsabila graphic design delegate on the stage podium" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXIt5x6G9pTtFWRjhH8CmAKik3ZpTSr1S3FTvcvEQh5wjk2DUW98p04nXxrHrG-sNZiZJcBlkoOcvkW7b3vm7K_IW1xzsOV0xVPUF0lnIuMX7hNxLnFIALo9rq_BPY3XJMwzL2r2K_220DtzVclc3MMn0FtObTNWfkiLjENKXfGhvHMJD7lu469M26BaiV5fO6Pw8I3VuQO81qQOBZ_sk2fkFE8gJgDezAmp_Q7ghd"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase truncate tracking-wide">Maya Salsabila</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Desain Komunikasi Visual</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-bright text-on-surface shadow-sm flex items-baseline gap-1">
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold">21,30</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">dtk</span>
+</div>
+</div>
+</div>
+<!-- ROW 17 (WAITING / UNANSWERED) -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container/40 opacity-50 shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline-variant font-bold">17</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high opacity-60">
+<img class="w-full h-full object-cover grayscale" data-alt="Portrait of Ardiansyah Putra student awaiting answer submission in dark auditorium stage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjx-2KVWsCSwaiOlTygtUefD-kMoN_p20k9Hd59K-0OVJhSMkuL1PIzB0mv5l9gIU-iPSNDQuf5-y_v7RMnLbg49-hqhjZelCX044qD3LhQqWYqEazJuH-DJNU4bux9UHgQPtIs4h_XcFNXxgrbyDuySSqTk-l7lPNIAoExJ7FikQ5xEmLRUjWWthW-ciIEG7iBj9zpq6LPS7bK5_zz9hMHFhYtUt-XvxsJmoG-GYq"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant uppercase truncate tracking-wide">Ardiansyah Putra</span>
+<span class="font-label-caps text-label-caps text-outline tracking-wider lowercase text-xs italic">[menghitung]</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant truncate">Teknik Logistik</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-container-high text-outline flex items-center justify-center w-24">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-xs">Menunggu</span>
+</div>
+</div>
+</div>
+<!-- ROW 18 (WAITING / UNANSWERED) -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container/40 opacity-50 shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline-variant font-bold">18</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high opacity-60">
+<img class="w-full h-full object-cover grayscale" data-alt="Female contestant Gita Permata concentrating at buzzer desk in televised arena" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVfgKbcM-o-IHPgC8ho2A8T6SlNARQj0aUv1tG4AyMcRVVx1Xd8iuBGornhLrgzxmSvMdCN8Kt0_CaJ83Dc1IGbNpw8KQsaOavsR6yNm07R1aXOZQ6iisVPhg94JIHgRIhuCCF_PQ7kcIU8-34SA60INEfhQgnBbsaxGPLzJk9VRDa4N3YsITZ02lw1mDxWNhXgTw8ryYYVj-L-7Fqxb2WYOxjFwN2JNYsL1kEOqjc"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant uppercase truncate tracking-wide">Gita Permata</span>
+<span class="font-label-caps text-label-caps text-outline tracking-wider lowercase text-xs italic">[menghitung]</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant truncate">Teknologi Informasi</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-container-high text-outline flex items-center justify-center w-24">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-xs">Menunggu</span>
+</div>
+</div>
+</div>
+<!-- ROW 19 (WAITING / UNANSWERED) -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container/40 opacity-50 shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline-variant font-bold">19</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high opacity-60">
+<img class="w-full h-full object-cover grayscale" data-alt="Portrait of Naufal Azhar contestant seated in competition row on dark stage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqLJxvCZm1JgI8K9FaKByXrpDm1w-ivuxDcz39SD8xxNMIZW1pM48_1DRcY2QsDpoBEx2KZfXqy8yWisj_g3H5YI5tqIX4z95WhpXGHaZeM_lMyRMyaQcZbi_H9yq6KhOZZxsT9DGtp12HE4SdvsCHHNlcUt4FS7pJc9qXvwaeT0CVDNioOs4-gDj28Er8GkrN0MdjlhgNQ7rm51WL7X-aUpgVsdHlVIpoMbTh4Z4Z"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant uppercase truncate tracking-wide">Naufal Azhar</span>
+<span class="font-label-caps text-label-caps text-outline tracking-wider lowercase text-xs italic">[menghitung]</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant truncate">Teknik Kimia</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-container-high text-outline flex items-center justify-center w-24">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-xs">Menunggu</span>
+</div>
+</div>
+</div>
+<!-- ROW 20 (WAITING / UNANSWERED) -->
+<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container/40 opacity-50 shadow-sm">
+<div class="col-span-1 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-outline-variant font-bold">20</span>
+</div>
+<div class="col-span-8 flex items-center gap-3 pl-2 min-w-0">
+<div class="w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-surface-container-high opacity-60">
+<img class="w-full h-full object-cover grayscale" data-alt="Portrait of Zahra Amalia contestant thinking hard in stage lighting setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbuwfaPi40rvjLS7F0I_z__QCuC7619nTEw4MS1wWG8RCw7u1ifXtBqfpFQhCMlgyZwof0iUMhSzc0buv-DpihCFlYgrN9ZWfK03Lc4Yub2jJAFcKcsrqvqWlLSpa9c80fpct3vac33gBNP41ar7rW8kKjHHtcqJzOtXhty4-W7SPudwBltYS2xCOIIuIGjqjDvCA78HnCY89SL_qRyaSQuF-j5hJffZjOLeM9TRz4"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant uppercase truncate tracking-wide">Zahra Amalia</span>
+<span class="font-label-caps text-label-caps text-outline tracking-wider lowercase text-xs italic">[menghitung]</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant truncate">Manajemen</span>
+</div>
+</div>
+<div class="col-span-3 flex justify-end">
+<div class="px-3 py-1 rounded-lg bg-surface-container-high text-outline flex items-center justify-center w-24">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-xs">Menunggu</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- TV Projector Broadcast Footer Strip -->
+<footer class="relative z-10 flex items-center justify-between pt-3 text-on-surface-variant">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container shadow"></span>
+<span class="font-body-sm text-body-sm text-on-surface tracking-wide">
+        Jika perolehan selisih sama, penentu peringkat mutlak berdasar pada waktu submit jawaban tercepat.
+      </span>
+</div>
+<!-- Official Stage Juries & System Meta -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary">sync</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">
+          SISTEM SINKRONISASI JURI UCC 2027
+        </span>
+</div>
+<span class="inline-block w-1 h-3 bg-surface-container-highest"></span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider font-semibold">
+        BABAK ELIMINASI 1 • 16 KONTESAN LOLOS
+      </span>
+</div>
+</footer>
+</div></main></body></html>

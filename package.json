@@ -1,0 +1,13 @@
+{
+  "name": "symphony-math",
+  "version": "1.0.0",
+  "description": "Sistem Kuis Symphony Math UCC 2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix web run preview",
+    "preview": "npm --prefix web run preview"
+  }
+}

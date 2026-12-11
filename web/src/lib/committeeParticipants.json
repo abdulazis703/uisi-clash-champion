@@ -1,0 +1,252 @@
+[
+  {
+    "id": 1,
+    "nama": "Abdul Azis",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230101",
+    "kode_akses": "UCC-01A",
+    "foto_path": "/photos/abdul-azis.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 2,
+    "nama": "Aisya Adya Indria Mecca",
+    "prodi_id": 6,
+    "prodi": "S1 Manajemen Rekayasa",
+    "nim": "230102",
+    "kode_akses": "UCC-02B",
+    "foto_path": "/photos/aisya-adya-indria-mecca.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 3,
+    "nama": "Arli Maulana Alifiansyah",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230103",
+    "kode_akses": "UCC-03C",
+    "foto_path": "/photos/arli-maulana-alifiansyah.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 4,
+    "nama": "Athiya Isnatul Shalihah Al-khansa",
+    "prodi_id": 5,
+    "prodi": "S1 Teknik Kimia",
+    "nim": "230104",
+    "kode_akses": "UCC-04D",
+    "foto_path": "/photos/athiya-isnatul-shalihah-al-khansa.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 5,
+    "nama": "Aufa Atha Oktadias",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230105",
+    "kode_akses": "UCC-05E",
+    "foto_path": "/photos/aufa-atha-oktadias.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 6,
+    "nama": "Azarina Moch",
+    "prodi_id": 7,
+    "prodi": "S1 Manajemen",
+    "nim": "230106",
+    "kode_akses": "UCC-06F",
+    "foto_path": "/photos/azarina-moch.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 7,
+    "nama": "Dhinny Adya Mecca",
+    "prodi_id": 8,
+    "prodi": "S1 Akuntansi",
+    "nim": "230107",
+    "kode_akses": "UCC-07G",
+    "foto_path": "/photos/dhinny-adya-mecca.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 8,
+    "nama": "Fatmah Nasfiya Salwa",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230108",
+    "kode_akses": "UCC-08H",
+    "foto_path": "/photos/fatmah-nasfiya-salwa.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 9,
+    "nama": "Febri Ayu Kirana",
+    "prodi_id": 5,
+    "prodi": "S1 Teknik Kimia",
+    "nim": "230109",
+    "kode_akses": "UCC-09I",
+    "foto_path": "/photos/febri-ayu-kirana-tekim.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 10,
+    "nama": "Febri Ayu Kirana",
+    "prodi_id": 4,
+    "prodi": "S1 Teknik Logistik",
+    "nim": "230110",
+    "kode_akses": "UCC-10J",
+    "foto_path": "/photos/febri-ayu-kirana-teklog.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 11,
+    "nama": "M. Aliefta Rizky Alvansyah",
+    "prodi_id": 1,
+    "prodi": "S1 Teknik Informatika",
+    "nim": "230111",
+    "kode_akses": "UCC-11K",
+    "foto_path": "/photos/m-aliefta-rizky-alvansyah.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 12,
+    "nama": "Marry Desy Chatrin Ora",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230112",
+    "kode_akses": "UCC-12L",
+    "foto_path": "/photos/marry-desy-chatrin-ora.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 13,
+    "nama": "Muftizar Farabi Ramadhan",
+    "prodi_id": 8,
+    "prodi": "S1 Akuntansi",
+    "nim": "230113",
+    "kode_akses": "UCC-13M",
+    "foto_path": "/photos/muftizar-farabi-ramadhan.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 14,
+    "nama": "Muhammad Abi Manyu Firmanzah",
+    "prodi_id": 4,
+    "prodi": "S1 Teknik Logistik",
+    "nim": "230114",
+    "kode_akses": "UCC-14N",
+    "foto_path": "/photos/muhammad-abi-manyu-firmanzah.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 15,
+    "nama": "Muhammad Sulthan Farhan",
+    "prodi_id": 6,
+    "prodi": "S1 Manajemen Rekayasa",
+    "nim": "230115",
+    "kode_akses": "UCC-15O",
+    "foto_path": "/photos/muhammad-sulthan-farhan.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 16,
+    "nama": "Nabila Dwi Maulia",
+    "prodi_id": 6,
+    "prodi": "S1 Manajemen Rekayasa",
+    "nim": "230116",
+    "kode_akses": "UCC-16P",
+    "foto_path": "/photos/nabila-dwi-maulia.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 17,
+    "nama": "Nabila Maharani",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230117",
+    "kode_akses": "UCC-17Q",
+    "foto_path": "/photos/nabila-maharani.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 18,
+    "nama": "Nur Intan Aulia Rahman",
+    "prodi_id": 9,
+    "prodi": "S1 Ekonomi Syariah",
+    "nim": "230118",
+    "kode_akses": "UCC-18R",
+    "foto_path": "/photos/nur-intan-aulia-rahman.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 19,
+    "nama": "Rahma wahyuda",
+    "prodi_id": 7,
+    "prodi": "S1 Manajemen",
+    "nim": "230119",
+    "kode_akses": "UCC-19S",
+    "foto_path": "/photos/rahma-wahyuda.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 20,
+    "nama": "Regitha Eka Purwananditha Candraningtyas",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230120",
+    "kode_akses": "UCC-20T",
+    "foto_path": "/photos/regitha-eka-purwananditha-candraningtyas.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 21,
+    "nama": "Risma Aulia Putri",
+    "prodi_id": 5,
+    "prodi": "S1 Teknik Kimia",
+    "nim": "230121",
+    "kode_akses": "UCC-21U",
+    "foto_path": "/photos/risma-aulia-putri.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 22,
+    "nama": "Shela Jasmine Azzahra",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230122",
+    "kode_akses": "UCC-22V",
+    "foto_path": "/photos/shela-jasmine-azzahra.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 23,
+    "nama": "Siti Sheza Falisha Shereen",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230123",
+    "kode_akses": "UCC-23W",
+    "foto_path": "/photos/siti-sheza-falisha-shereen.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 24,
+    "nama": "Tabita Shakilla Azzahrah",
+    "prodi_id": 2,
+    "prodi": "S1 Sistem Informasi",
+    "nim": "230124",
+    "kode_akses": "UCC-24X",
+    "foto_path": "/photos/tabita-shakilla-azzahrah.jpg",
+    "tampilkan_foto": true
+  },
+  {
+    "id": 25,
+    "nama": "Tsania Mei Naura Albaity",
+    "prodi_id": 9,
+    "prodi": "S1 Ekonomi Syariah",
+    "nim": "230125",
+    "kode_akses": "UCC-25Y",
+    "foto_path": "/photos/tsania-mei-naura-albaity.jpg",
+    "tampilkan_foto": true
+  }
+]

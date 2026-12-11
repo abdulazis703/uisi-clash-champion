@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-fixed-variant": "#92001c",
+          "surface-container-low": "#22191b",
+          "inverse-primary": "#bf0229",
+          "inverse-surface": "#f0dee0",
+          "surface-container": "#271d1f",
+          "on-tertiary": "#680018",
+          "on-primary-container": "#ffdad8",
+          "on-error-container": "#ffdad6",
+          "on-secondary": "#68000b",
+          "on-secondary-fixed": "#410004",
+          "tertiary-container": "#b63545",
+          "tertiary": "#ffb3b5",
+          "on-secondary-fixed-variant": "#930015",
+          "on-background": "#f0dee0",
+          "tertiary-fixed": "#ffdada",
+          "primary-fixed": "#ffdad8",
+          "surface-variant": "#3d3234",
+          "secondary-fixed-dim": "#ffb3ae",
+          "surface": "#1a1113",
+          "on-tertiary-fixed-variant": "#8c132a",
+          "surface-container-lowest": "#140c0e",
+          "on-error": "#690005",
+          "tertiary-fixed-dim": "#ffb3b5",
+          "error": "#ffb4ab",
+          "primary": "#ffb3b1",
+          "on-tertiary-container": "#ffdada",
+          "on-primary-fixed": "#410007",
+          "surface-dim": "#1a1113",
+          "outline": "#ac8887",
+          "secondary-fixed": "#ffdad7",
+          "error-container": "#93000a",
+          "outline-variant": "#5c403f",
+          "surface-container-highest": "#3d3234",
+          "primary-container": "#c8102e",
+          "on-primary": "#680011",
+          "secondary-container": "#cd0121",
+          "on-surface": "#f0dee0",
+          "on-surface-variant": "#e5bdbb",
+          "on-tertiary-fixed": "#40000c",
+          "surface-container-high": "#322729",
+          "surface-bright": "#413638",
+          "surface-tint": "#ffb3b1",
+          "secondary": "#ffb3ae",
+          "on-secondary-container": "#ffdcd9",
+          "primary-fixed-dim": "#ffb3b1",
+          "background": "#1a1113",
+          "inverse-on-surface": "#382e2f"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter-mobile": "0.75rem",
+          "space-xs": "0.25rem",
+          "margin": "2rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2.5rem",
+          "margin-mobile": "1rem",
+          "space-sm": "0.5rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "display-arena": [
+            "Oswald"
+          ],
+          "tabular-numeric": [
+            "Oswald"
+          ],
+          "label-ui": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Oswald"
+          ],
+          "display-arena-mobile": [
+            "Oswald"
+          ],
+          "headline-timer-mobile": [
+            "Oswald"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-timer": [
+            "Oswald"
+          ],
+          "label-caps": [
+            "Oswald"
+          ],
+          "headline-md": [
+            "Oswald"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Oswald"
+          ]
+        },
+        "fontSize": {
+          "display-arena": [
+            "72px",
+            {
+              "lineHeight": "80px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "tabular-numeric": [
+            "28px",
+            {
+              "lineHeight": "34px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-ui": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-arena-mobile": [
+            "44px",
+            {
+              "lineHeight": "52px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-timer-mobile": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-timer": [
+            "56px",
+            {
+              "lineHeight": "64px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-caps": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  };</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md select-none"><main class="w-full min-h-screen bg-surface-container-lowest"><div class="flex flex-col w-full text-on-surface">
+<div class="w-full max-w-[1920px] mx-auto p-4 lg:p-6 flex flex-col justify-between gap-4">
+<!-- ARENA BROADCAST HEADER (HIGH IMPACT, AUDITORIUM COMPLIANT) -->
+<header class="w-full flex flex-col xl:flex-row items-center justify-between gap-4 bg-surface-container-lowest/90 backdrop-blur-xl p-4 lg:px-8 lg:py-5 rounded-xl shadow-2xl relative overflow-hidden">
+<!-- Ambient arena spot behind header -->
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 w-[700px] h-32 bg-primary-container/20 blur-3xl pointer-events-none"></div>
+<!-- Left: Stage Metas & Institutional Badge -->
+<div class="flex items-center gap-4 w-full xl:w-auto">
+<div class="w-14 h-14 bg-surface-container-high rounded-lg flex items-center justify-center shadow-md relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-surface-container-lowest opacity-40"></div>
+<span class="material-symbols-outlined text-primary text-3xl relative z-10" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse shadow-sm"></span>
+<span class="font-label-caps text-label-caps text-secondary tracking-widest uppercase">AUDITORIUM HALL ARENA</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider">UISI CLASH OF CHAMPIONS 2027</h2>
+<p class="font-body-sm text-body-sm text-outline">OFFICIAL LIVE SCOREBOARD • SYMPHONY MATH</p>
+</div>
+</div>
+<!-- Center: Giant Monumental Broadcast Title -->
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-3 py-0.5 rounded-full bg-surface-container-high text-primary font-label-caps text-label-caps uppercase tracking-wider">
+            BABAK PENYISIHAN • RONDE 1
+          </span>
+<span class="px-3 py-0.5 rounded-full bg-secondary-container text-on-secondary font-label-caps text-label-caps uppercase tracking-widest font-bold shadow-md">
+            HASIL TERKUNCI (LOCKED)
+          </span>
+</div>
+<h1 class="font-display-arena text-headline-lg lg:text-display-arena text-on-surface uppercase tracking-tight leading-none drop-shadow-md">
+          HASIL SYMPHONY MATH
+        </h1>
+</div>
+<!-- Right: Target & Stage Badges -->
+<div class="flex flex-wrap items-center justify-end gap-3 w-full xl:w-auto">
+<div class="bg-surface-container-high px-4 py-2 rounded-lg shadow-sm">
+<span class="block font-body-sm text-body-sm text-outline uppercase tracking-wider">Kategori Ujian</span>
+<span class="font-headline-sm text-headline-sm text-on-surface uppercase">ALJABAR &amp; KALKULUS</span>
+</div>
+<div class="bg-primary-container px-4 py-2 rounded-lg text-on-primary-container shadow-md flex flex-col items-center">
+<span class="font-body-sm text-body-sm text-on-primary uppercase tracking-wider font-semibold">Jawaban Tepat</span>
+<span class="font-tabular-numeric text-tabular-numeric leading-none font-bold text-on-primary-container">42,50</span>
+</div>
+<div class="bg-surface-container-high px-3 py-2 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface">RONDE 1 SELESAI</span>
+</div>
+</div>
+</header>
+<!-- ZONE CALLOUT BANNER -->
+<div class="w-full bg-surface-container-lowest/80 backdrop-blur-md rounded-xl p-3 lg:px-6 flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-secondary-container shadow-md"></span>
+<span class="font-headline-sm text-headline-sm uppercase text-secondary">
+          ZONA KRITIS: PERINGKAT 21 - 40 MASUK BABAK DEATHMATCH
+        </span>
+</div>
+<div class="hidden md:flex items-center gap-4 text-body-sm font-body-sm text-outline">
+<span>Ranks 01-20: <strong class="text-tertiary">Lolos Otomatis</strong></span>
+<span class="text-secondary font-bold">Ranks 21-40: DEATHMATCH</span>
+<span>Ranks 41+: Gugur</span>
+</div>
+</div>
+<!-- MAIN TWO-COLUMN LEADERBOARD DISPLAY (20 CONTESTANTS TOTAL) -->
+<div class="w-full grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6">
+<!-- LEFT COLUMN: RANKS 21 TO 30 -->
+<div class="flex flex-col gap-2">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-2 px-3 py-2 bg-surface-container rounded-lg font-label-caps text-label-caps text-outline uppercase tracking-wider items-center shadow-sm">
+<span class="col-span-1 text-center font-bold">POS</span>
+<span class="col-span-5">NAMA KONTESAN &amp; PRODI</span>
+<span class="col-span-2 text-center">JAWABAN</span>
+<span class="col-span-2 text-center">SELISIH</span>
+<span class="col-span-2 text-center">WAKTU</span>
+</div>
+<!-- Ranks 21-30 Items -->
+<div class="flex flex-col gap-2">
+<!-- Row 21 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">21</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Close up dramatic sports style portrait of an Indonesian male engineering student in sharp auditorium lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA689GiTS90qEz35IzYeA7WOow5yNDZEm8tKZ8wdqnQ1WbI1ZMSuIIkRg5Kf2mK-MQtUP9W4hKzWndBB0ygbaHZ6odL8b1tdalW_1kgmTxZJLiPJGgND4XiaEtsu2EKMCCjcWGrhhivVyYRxKr3MKFr2-Sf4r1TO0G5VE0cF6yypAlIK0jy3luGBZ4pjv33UTlOQ1pdsKJ0y_-SbGWqYKv84GihL0VRAJWHr0AbB6L1"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Aditya Nugroho</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Informatika</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">41,20</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-1,30</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">14,80s</span>
+</div>
+</div>
+<!-- Row 22 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">22</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Portrait of an Indonesian female university student in black contest jacket under dramatic auditorium lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAcr_kRfE0iMADxrc2ScnIdE_6AVxXXqpitCvpJF03joA_awJZnk1PZvoKhAHij-jGL_-FkOmMJemgG1j8swFWfGcnp27HrVyzzKVv3g_fhnzb7NdCyNO4QBjJsRcqgMGys_eXYO1xGPg-2S_lvYj3iS_7aj5DZLIn3PvGyl2eVlbAB3QDkMNrql7mVz2d966m5qd4rzoIBA3xRCuC7Lp7YlntMy8Tvy1Q0BDa9uyj"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Siti Nurhaliza</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Sistem Informasi</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">43,90</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+1,40</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">15,12s</span>
+</div>
+</div>
+<!-- Row 23 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">23</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Determined Indonesian male math participant face view on dark stage backdrop with deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0YnmHKmD1a6zKbZahkfLXxgxHLI8Q0kMvifnJ4WIXbHYHCv4Es66_H_bwDOZ1CKI9m_kXJJ-NX4jrtrak6ehRkH0S9xVe0g9nIIcfj2_FFtHl4dvyCYfZr6qvLRCfdvsJYz-zIQpVVTLw__-fcYyUQdObAi2iYmCPv30xRMOrt9o29mLiAHDKINyznjQOmliSKt4a7CDu4QUGFmpmBFFXzhPFzgqZeRCFmzsMLD1k"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Budi Prasetyo</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Logistik</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">40,80</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-1,70</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">15,45s</span>
+</div>
+</div>
+<!-- Row 24 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">24</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Sharp portrait of Asian female student contestant looking serious in arena stage atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv1CEOVWwTnwuhjaubO7f469r-NLm_ElIL_Pkb7NTifUx-MDw4emq3XO5WImLABONBetpaSiav5OWbueGyyBGSlMqAHjYlTuFJXgEywJIjDBGYE4btAmZ1K1vr3u2x768kIMnIUEiDLt1vBtMc7LKfhhINEdIWS3Awq5gpYX7NvQvydrjlWZ-_jR3b6353xChAS7dhMZEACdM-zUROpT7HHXAIYFqFo0uynoVBqcEY"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Dewi Anggraini</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Kimia</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">44,30</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+1,80</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">16,10s</span>
+</div>
+</div>
+<!-- Row 25 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">25</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Intense portrait of male Indonesian university math challenger with stage red backlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNp4yEyvcVIdrfHvcGUx9Rv0-uVjTlvwBLHK87HNXyWnOcuLYiK_vb0HH-0XhS8CGpv1TWT_AHKeAe9hWH2Nt5fRbOPMxh2YGeKrsUud1Cy9oo1e8o_zJomPp1wwGZPP6YSjx7B4z8hxRDH4TkkACO1tN7pkcUCN-at_n4oUQha-zixbXpZkTPK7xZbP_gRNmlduELHoojGdMArmWC2qgE7xpIhkONX_zpJRJh1JfO"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Fajar Ramadhan</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Manajemen</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">40,40</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-2,10</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">16,40s</span>
+</div>
+</div>
+<!-- Row 26 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">26</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="High contrast avatar of creative female student contestant under dramatic arena lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2mF2SobfY4rSwi3NBhtn7rjkP6F8eQOOCIqeSsf5GfWVRnr7B22QlpEfjNc_xSeB3N_-Z5-R-MyBcaV9MNEfocpAUb-nt5jUeK_T0w8PxaKpx3HXIlZudXfWATWPIhuA9HBzjyHtQE-261Sp3MaJaaRIw5yGY5OL1znlrawYAmVtVfelqjnMLDXqz3vz2Xq-upnBpubWyJ6QnfvmxXxpqxgq0gjYreAcrNb3VlIPt"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Nadia Kusuma</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Desain Komunikasi Visual</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">44,80</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+2,30</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">16,88s</span>
+</div>
+</div>
+<!-- Row 27 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">27</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Studio auditorium lighting on a young Indonesian male contestant with black hair and serious expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHifqff85iRpAQMj5_KasGbG9IMLISjKZEXGY7iScoJuFmZ0gXmaT0Iy9nRvEXg_SaegllGjKbxaW3nbhLzwBSLt3m7ZvQOzvVOv_P6QriU7qwxX9HGikU-XcEtoAHQWfgblvMhaNVFhxi4J_hkYE44NgGfUctt9N1wCkVKYfjG24EitPz1VogfczQZW_ch12pokxP71QboV7DtCR_MsOFCxT9qg1WV3JzFaZooFS3"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Rian Hidayat</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Akuntansi</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">45,00</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+2,50</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">17,05s</span>
+</div>
+</div>
+<!-- Row 28 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">28</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Portrait of Indonesian female participant in championship gameshow lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgHG49-8vVLnv0GRq_qnbWHNGXIpf4rHmlqphX_y0XTIPwXu0Zp8oIoInQxuZwh_i1B-2e0N2Eqc7RmQFbPyaVmeTZGUiLWPnBAOBuVSdZRG-8QShUJ89OPHQuPofg23S1a_j06ycMIt8rnIN6M1dPUQgQEK9AgE7cUA554SgTIIYI-N1hf1-obQUjWcITEFqzdGodMp7LIB09qwUMH1o0s_ch6C6Uw5PEsx4xvj7A"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Lestari Putri</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Industri</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">39,80</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-2,70</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">17,20s</span>
+</div>
+</div>
+<!-- Row 29 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">29</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Dramatic auditorium contestant portrait of an Indonesian male student with competition focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcm_6nVy5PyXS6dRoNBuA0wSdXCEOdmqgO1R9MsMEbPbbsLh6o-DaaIp0t2YVpWpInJvGUeimx2sLLuY7s4LLud9cr_auX2z4gFx-TfrGYAAucvYxFC30MKyNQUQiYbEbthjO-tFU05FtSzJFr-Ruasaq6dBA02DNnq7IcylLUPtjYRQljNv9x63sUnyvOPyEcJSV1lMvIwo-HoJYpXWfpnWIebS_p3GrcVZb6x1GO"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Guntur Prakoso</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Elektro</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">39,50</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-3,00</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">17,45s</span>
+</div>
+</div>
+<!-- Row 30 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">30</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Female contestant avatar in modern dark stage lighting looking resolute and professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoRgJXTWUZLc39wuYcz_1AwPYKmOaHILUeZY1jalUxIoT9B1vIzQkShq5qryQEhBMtiAgSI17u_k9gLgpAOQYzzI4qRm_OyJkHvG1c2H0Tix15ZW9LvLbt5Jah1qfOeTVm4MstXaW7LlBCyrGkMC_iXf2ngJeUJwNM8ASYUx2cyjecxtfD0grWxvCNpQuc87fQwXLFSadm22R9mNm87DkFrA8_Fe_SLyVMcekWs8H3"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Maya Safitri</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Ekonomi Syariah</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">45,70</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+3,20</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">17,62s</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: RANKS 31 TO 40 -->
+<div class="flex flex-col gap-2">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-2 px-3 py-2 bg-surface-container rounded-lg font-label-caps text-label-caps text-outline uppercase tracking-wider items-center shadow-sm">
+<span class="col-span-1 text-center font-bold">POS</span>
+<span class="col-span-5">NAMA KONTESAN &amp; PRODI</span>
+<span class="col-span-2 text-center">JAWABAN</span>
+<span class="col-span-2 text-center">SELISIH</span>
+<span class="col-span-2 text-center">WAKTU</span>
+</div>
+<!-- Ranks 31-40 Items -->
+<div class="flex flex-col gap-2">
+<!-- Row 31 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">31</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Championship challenger portrait male Indonesian university student with dark red auditorium tint" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTauFXsoFFMs2CV91Y8Mx-ks_8IJFGL95EB63P7Y2C4VkdTL8dxSd2pBAWOEbj22joJoaQxei9p3V3llaLl5LSUPE_AJpkn2PKOnmxMen7wOKiZUPzXYIEQ-80WlmLAv8IobXqAxcbf1PZ3TkzYLd1GHBtciaTGCZoOJMn0UDNITV6mfwjnQtKxnkPjOaPNXKQpG6S4ORhfTZPAeoWDm7phvmk-ljTItMvfh5Yajwt"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Hendra Wijaya</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Informatika</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">46,10</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+3,60</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">17,80s</span>
+</div>
+</div>
+<!-- Row 32 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">32</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Female participant with intense focus under competition arena spotlight, Indonesian student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjaqB2dEVg6I7c3NxLVLViCY7B-rdkxQzOE-Dr6DcehMqGht3kpuo_W7rc-I6d6iRk2jlRUDXfPI5Occnl1W4T9cZiVias7aakB7SooK3dd5ixKShziioQZrm6qrWCclOf-0PGRzWqvGLjQ-kLtiguECSbEUmQ0fwrK3xAowdocyD7-h3QbAXXFprR8OdR8q8uPc9S2DASl2BYTLecps6ej3gUYp5Fj7rNamV_XZYS"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Ayu Wulandari</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Manajemen Rekayasa</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">38,80</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-3,70</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">18,04s</span>
+</div>
+</div>
+<!-- Row 33 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">33</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Young male student in black uniform during tournament stage live broadcast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtA6jbQDMRXazF-oyn69-Kr0xr0s7tBZQlG1YcgfUDYIwBC7I-85ksNZSIlUOXH1_BcTpkPcD-KwIwqe2D0kE1R_VDMBXdzq2vjJmbKFKZVuFW-eO-LObm3sd9Vo5eYy8Kfq7NVauHHuPFbTJ21OGXtE3wkNuaDoq2Ujjgw7GtdBHjIRsjPzD3vM5fGRtEUh3yAE-JzUyQoie1P3I8YtxpnEHRyOvnaVKILtBN5JKo"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Rizky Maulana</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Sistem Informasi</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">46,40</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+3,90</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">18,15s</span>
+</div>
+</div>
+<!-- Row 34 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">34</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Female contestant wearing spectacles looking analytical with red rim lighting behind" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSI9fZ3ObMkbYBGN3UnxZHi7yp1qGvF6Sk1r1Yya1IbtJCAJnWEbBollwhmHvLuaYEYYgWE-65VGlmerHm4AqdB4rksYc6E4vloIg1-uZc0tF7Jnu2X7WmzLQXbXJbb3KQu9t7SaXjC4eUPOPAgety-9E90vX1a8zWPa4mu9fQSZ7Q28YsVFKHiAFkKdDyoT1fdsJVBysYk9TzolmkGHwjn0b48CshToV295L-KVKd"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Intan Permata</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknologi Industri Pertanian</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">38,40</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-4,10</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">18,30s</span>
+</div>
+</div>
+<!-- Row 35 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">35</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Portrait of young Indonesian man under dramatic cinematic studio lighting with deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4MZFJ2zd1-5P1EyFK0d809X9kUWWwA_puRY-tkXl5Ns5POERXxlG4968upRap8MSbfSwLmnJTa80N0LetBRFYFbAtzDqzMxoIiaSf-EJxyOnyZBHzeeCUnv12VcRsgzgg4OAybl6XF1S1wWYPQbO17n25SXI37frNKCpDmm49p4ivwup6y75B_Lfs8xwnYRcEgbUHYcpm5_SCh2_Uqz7akb9CqbTFLLkzvwGUcO2r"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Gilang Baskara</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Logistik</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">46,80</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+4,30</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">18,48s</span>
+</div>
+</div>
+<!-- Row 36 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">36</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Sharp portrait of serious female Indonesian undergraduate in red glow competition zone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnusgefyjZJ0B61vUl8qwGLCJ5K_gvCqjn4Ka09i8DLdgc2z6fBHBfxqLbx1g3KQSJsKLLFUMTg7xkdTQhjnm_XTrUUKW7nOEi3oIyF4BAas6xacLMdymnjXFIFIrCq_ZzpNzTwsXM0zfok6Nd7RROe54tz1J4gNsg51uwJmvW_6BT2WF77XSxH56BPKW32gTZ5HI0kh0NHso45dCfxfgvvVuf-IAYWVIbKFCqNj7H"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Farida Utami</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Akuntansi</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">38,00</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-4,50</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">18,65s</span>
+</div>
+</div>
+<!-- Row 37 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">37</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Young Indonesian male student competitor facing camera in dim championship auditorium hall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-wd7zvZqXqMJ-86ROXs7sjEXjC-2gq27yLMRbGZtzuJP9-GICz0feQHr_MDjynhab12ajtn0uZ6j1mibCKPZNj5N1lTAtCWAGFeq6yUirtJqcy1NN5lPWgp92Py0pKhyw7DWejVuYa7uCo-bE3alZ3l32_OGblI702rUD28eEaW2qIngW9KEGQ8tIkzxkovadg_Tp8Jf4Hvh2ZFOXK5QH6WY0sl3FIg56-3rVUtqT"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Bagus Setiawan</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Mesin</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">47,20</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+4,70</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">18,72s</span>
+</div>
+</div>
+<!-- Row 38 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">38</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Female Indonesian contestant looking nervous and focused on high stakes academic test" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-uxBrGcpxpEq4Pcm73Jpf7C8RRypEOunRL9zB7khQ5YBDnxk7Hzsl_AOHW853DNrRxePn719VZkyBwyLqEbEXQOn0s1TEmqa98hHwL-JLX3HDpLkyBrScM--Dq0QLU5h4O3zFWs11P5fI4XJt1ljVY5BjX03HToPO5mv3zdhYlXbGWjDq57fQk91RlIXkcp-WKiaZSGgQrTuc6OljxbD3Y3_UladOURkI_bZ36T0a"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Rina Mardiana</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Manajemen Rekayasa</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">37,60</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">-4,90</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">18,90s</span>
+</div>
+</div>
+<!-- Row 39 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">39</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Auditorium math clash portrait of an Asian male student under spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKuF-d6DuFXWzc22NM7D6ZQzIQAe6mmKnRHUTsgcxJev77OUyexZr1O9kIhasqOb1zJZWgPOiHMFHWN05rnQaFpZpp4yqsf5-M2-WS9pTO-SDcSiEMa16BCE88Q9QXMF4XESh-dVLQuj1n2te-zBdrbgJnavJioMqsTEH5U1IiCnJZ1171OY3bvXak5DHO88FZBvNp-kg8R42s1Ut2vRPBDUgVateNuPQVuZhzlppk"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Dimas Saputra</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Desain Komunikasi Visual</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">47,50</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+5,00</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">19,10s</span>
+</div>
+</div>
+<!-- Row 40 -->
+<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low hover:bg-surface-container p-2 rounded-xl shadow-md transition-colors relative overflow-hidden">
+<span class="col-span-1 font-tabular-numeric text-tabular-numeric text-secondary text-center font-bold">40</span>
+<div class="col-span-5 flex items-center gap-3 relative min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-bright flex-shrink-0" data-alt="Indonesian female student contestant at rank border line looking tense on championship stage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFk7e_NlLSItLtiaLdigwp8-L441DNQlvgvI-SpLe_0A4Rss1tLyX1AzspCZQEKEhzML8Y2iiD_Fotlsu7BxAGW3qwdbrV0McaxvCWWaEJEToI9ZmyH0sbiW-ITD42KnyTRWIqpLOP549OOjryOwCA5K_TSveIyezFxWFpMPXpLlF1huSVF8aBq3aTUfpL8uluhbFotqYGbRM4xquriiP0atqsxp-eTvm3V-EZokPi"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate uppercase">Tania Anindita</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Teknik Kimia</span>
+</div>
+<div class="absolute inset-y-0 right-2 flex items-center pointer-events-none select-none">
+<span class="transform -rotate-12 px-2 py-0.5 font-display-arena text-headline-sm text-secondary-container bg-surface-container-lowest/85 rounded tracking-widest font-bold shadow-lg">DEATHMATCH</span>
+</div>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">47,50</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">+5,00</span>
+</div>
+<div class="col-span-2 bg-inverse-surface rounded-md py-1.5 px-2 text-center shadow-sm">
+<span class="font-tabular-numeric text-tabular-numeric text-surface-container-lowest font-bold">19,42s</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ARENA BROADCAST FOOTER & PAGINATION -->
+<footer class="w-full flex flex-col md:flex-row items-center justify-between gap-3 bg-surface-container-lowest/90 backdrop-blur-md px-6 py-4 rounded-xl shadow-xl mt-2">
+<!-- Left: Rule Note -->
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-ping"></span>
+<span class="font-body-sm text-body-sm text-outline">
+          Jika selisih sama, peringkat ditentukan dari waktu tercepat.
+        </span>
+</div>
+<!-- Center: Technical Synchronization String -->
+<div class="text-center font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase">
+        SISTEM SINKRONISASI JURI UCC 2027 • 20 KONTESAN MENUJU BABAK DEATHMATCH
+      </div>
+<!-- Right: Pagination Status Indicator -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-variant"></span>
+<span class="w-7 h-2.5 rounded-full bg-secondary-container shadow-sm"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-surface-variant"></span>
+</div>
+<div class="font-headline-sm text-headline-sm uppercase text-on-surface">
+          HALAMAN <span class="text-secondary font-bold">2</span> DARI <span class="text-outline">3</span>
+<span class="font-body-sm text-body-sm text-outline ml-1 font-normal">(Peringkat 21 - 40)</span>
+</div>
+</div>
+</footer>
+</div>
+</div></main></body></html>

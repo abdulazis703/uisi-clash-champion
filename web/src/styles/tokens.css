@@ -1,0 +1,42 @@
+:root {
+  --black-900: #0B0809;
+  --black-800: #141012;
+  --black-700: #1E1719;
+  --line: #3A2A2D;
+  --red-700: #7A0B1A;
+  --red-600: #C8102E;
+  --red-500: #E5202F;
+  --red-300: #FF6B78;
+  --text: #F6F0EE;
+  --muted: #B9A9AB;
+  --cell: #EDE6E4;
+  --cell-ink: #1A1214;
+  --ok: #4ADE80;
+  --ok-bg: rgba(74, 222, 128, 0.14);
+  --warn: #F5B94C;
+  --warn-bg: rgba(245, 185, 76, 0.14);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glow: 0 0 24px rgba(229, 32, 47, 0.25);
+
+  --r-card: 16px;
+  --r-control: 12px;
+  --r-cell: 8px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-enter: 320ms;
+  --t-rank: 500ms;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass { background: var(--black-700); border-color: var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#f0dee0","on-secondary-fixed":"#410004","on-primary-fixed":"#410007","on-primary":"#680011","on-secondary":"#68000b","outline":"#ac8887","on-tertiary":"#680018","on-tertiary-fixed":"#40000c","secondary-fixed":"#ffdad7","on-secondary-fixed-variant":"#930015","primary":"#ffb3b1","secondary":"#ffb3ae","on-surface-variant":"#e5bdbb","primary-fixed-dim":"#ffb3b1","surface-container":"#271d1f","surface-tint":"#ffb3b1","on-error-container":"#ffdad6","inverse-on-surface":"#382e2f","on-tertiary-container":"#ffdada","secondary-container":"#cd0121","surface-bright":"#413638","on-primary-container":"#ffdad8","on-primary-fixed-variant":"#92001c","surface":"#1a1113","inverse-primary":"#bf0229","surface-container-high":"#322729","surface-container-highest":"#3d3234","error":"#ffb4ab","tertiary-container":"#b63545","surface-variant":"#3d3234","tertiary":"#ffb3b5","outline-variant":"#5c403f","tertiary-fixed":"#ffdada","on-surface":"#f0dee0","primary-container":"#c8102e","surface-container-lowest":"#140c0e","surface-dim":"#1a1113","on-tertiary-fixed-variant":"#8c132a","surface-container-low":"#22191b","tertiary-fixed-dim":"#ffb3b5","error-container":"#93000a","background":"#1a1113","secondary-fixed-dim":"#ffb3ae","on-error":"#690005","inverse-surface":"#f0dee0","on-secondary-container":"#ffdcd9","primary-fixed":"#ffdad8"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter":"1.5rem","space-lg":"1.5rem","space-sm":"0.5rem","margin":"2rem","space-xl":"2.5rem","gutter-mobile":"0.75rem","margin-mobile":"1rem","space-md":"1rem","space-xs":"0.25rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"headline-md":["Oswald"],"headline-timer":["Oswald"],"headline-sm":["Oswald"],"headline-lg":["Oswald"],"label-caps":["Oswald"],"headline-timer-mobile":["Oswald"],"label-ui":["Plus Jakarta Sans"],"tabular-numeric":["Oswald"],"display-arena-mobile":["Oswald"],"display-arena":["Oswald"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"]},fontSize:{"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-timer":["56px",{"lineHeight":"64px","letterSpacing":"0.05em","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"0.02em","fontWeight":"600"}],"label-caps":["13px",{"lineHeight":"18px","letterSpacing":"0.08em","fontWeight":"600"}],"headline-timer-mobile":["36px",{"lineHeight":"44px","letterSpacing":"0.05em","fontWeight":"700"}],"label-ui":["14px",{"lineHeight":"20px","fontWeight":"600"}],"tabular-numeric":["28px",{"lineHeight":"34px","letterSpacing":"0.04em","fontWeight":"700"}],"display-arena-mobile":["44px",{"lineHeight":"52px","letterSpacing":"0.02em","fontWeight":"700"}],"display-arena":["72px",{"lineHeight":"80px","letterSpacing":"0.02em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-sm bg-surface-container-low"><div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[20px]">functions</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider leading-none">UCC 2027</span><span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest text-[10px]">Konsol Admin Juri</span></div></div><div class="px-space-md py-space-sm"><div class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest px-space-sm mb-space-xs text-[11px]">Menu Utama</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg shadow-[0_0_24px_rgba(200,16,46,0.3)]"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-bold rounded-lg shadow-[0_0_24px_rgba(200,16,46,0.3)]" data-path="kontrol-langsung" href="#"><span class="material-symbols-outlined text-[20px]">play_circle</span>Kontrol Langsung</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="peserta" href="#"><span class="material-symbols-outlined text-[20px]">groups</span>Peserta</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ronde-dan-soal" href="#"><span class="material-symbols-outlined text-[20px]">quiz</span>Ronde dan Soal</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="leaderboard" href="#"><span class="material-symbols-outlined text-[20px]">leaderboard</span>Leaderboard</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg font-label-ui text-label-ui text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ekspor-dan-cadangan" href="#"><span class="material-symbols-outlined text-[20px]">cloud_download</span>Ekspor dan Cadangan</a></nav></div></div><div class="p-space-md bg-surface-container-low"><div class="p-space-sm rounded-lg bg-surface-container-high flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[18px]">terminal</span><span class="font-label-caps text-label-caps uppercase text-on-surface-variant text-[11px]">Arena Engine</span></div><span class="font-label-caps text-label-caps text-primary text-[11px]">v2.7.4-LIVE</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-low/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wide">UCC 2027 · Symphony Math Admin</span></div><div class="px-space-sm py-space-xs bg-primary-container rounded flex items-center gap-space-xs shadow-[0_0_16px_rgba(200,16,46,0.35)]"><span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-caps text-label-caps text-on-primary-container tracking-wider uppercase text-[12px]">BABAK 2: MATRIKS &amp; INTEGRAL</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container-high"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span class="font-label-ui text-body-sm text-on-surface">Sinkronisasi Aktif</span></div><div class="flex items-center gap-space-sm pl-space-sm"><div class="flex flex-col text-right"><span class="font-label-ui text-label-ui text-on-surface leading-tight">Ketua Juri</span><span class="font-label-caps text-label-caps uppercase text-primary text-[11px] leading-tight">Admin Utama</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative w-full pt-16 bg-background px-gutter py-space-lg min-h-screen"><div class="flex flex-col w-full gap-space-lg">
+<!-- Area Breadcrumb, Status Konektivitas & Kunci Jawaban Terenkripsi -->
+<section class="flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest px-space-md py-space-sm rounded-lg shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs font-label-ui text-body-sm text-on-surface-variant">
+<span>Dashboard Admin</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Kontrol Langsung</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="font-label-ui text-body-sm text-on-surface font-medium">Server WebSocket: Terhubung · Latensi 18ms</span>
+</div>
+</div>
+<!-- Masked Answer Key Pill -->
+<div class="relative group cursor-help">
+<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container-high transition-colors group-hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-primary text-[18px]">lock</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider text-[11px]">Kunci Jawaban:</span>
+<span class="font-tabular-numeric tracking-[0.25em] text-primary font-bold text-sm">••••••</span>
+<span class="material-symbols-outlined text-outline-variant text-[16px]">verified_user</span>
+</div>
+<!-- Tooltip -->
+<div class="absolute right-0 top-full mt-1.5 hidden group-hover:flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-highest shadow-xl text-body-sm font-label-ui text-on-surface z-30 whitespace-nowrap">
+<span class="material-symbols-outlined text-[15px] text-primary">info</span>
+<span>Terkunci demi integritas juri &amp; enkripsi SHA-256</span>
+</div>
+</div>
+</section>
+<!-- Tata Letak Utama 2 Kolom (65% Kiri : 35% Kanan) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Kolom Kiri: Pengendali Babak, Pewaktu, & Analitika Masuk (lg:col-span-8 ≈ 65%) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Top Hero Status Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex flex-wrap items-start justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-wider leading-none">Ronde 1: Symphony Math</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(200,16,46,0.35)]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-label-caps text-label-caps tracking-widest text-[11px] uppercase">Pengiriman dibuka</span>
+</span>
+</div>
+<p class="font-label-ui text-body-sm text-on-surface-variant">
+              Kategori: <strong class="text-on-surface font-semibold">Aljabar &amp; Kalkulus</strong> · Total Kontestan: <strong class="text-on-surface font-semibold">50 Delegasi</strong> · Meja Terdaftar: <strong class="text-on-surface font-semibold">50/50</strong>
+</p>
+</div>
+<!-- Countdown Timer Display -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest px-space-md py-space-sm rounded-lg shadow-inner">
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant text-[11px] tracking-wider leading-tight">Sisa Waktu Pengiriman</span>
+<span class="font-headline-timer text-headline-timer text-primary leading-none tracking-tight font-bold select-none drop-shadow-[0_0_12px_rgba(200,16,46,0.4)]">00:32</span>
+</div>
+<div class="h-10 w-10 rounded-full bg-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[22px] animate-pulse">timer</span>
+</div>
+</div>
+</div>
+<!-- Tombol Aksi Kontrol Babak -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<!-- Buka Pengiriman -->
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-ui text-label-ui font-semibold shadow-[0_0_24px_rgba(200,16,46,0.45)] hover:bg-secondary-container transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[19px]">lock_open</span>
+<span>Buka pengiriman</span>
+</button>
+<!-- Tutup Pengiriman -->
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-ui text-label-ui font-semibold hover:bg-surface-container-highest transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[19px] text-error">lock</span>
+<span>Tutup pengiriman</span>
+</button>
+<!-- Jadikan Ronde Aktif -->
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest font-label-ui text-label-ui font-medium transition-all" type="button">
+<span class="material-symbols-outlined text-[19px]">radio_button_checked</span>
+<span>Jadikan ronde aktif</span>
+</button>
+<div class="flex items-center gap-space-xs ml-auto">
+<!-- Perpanjang Waktu -->
+<button class="inline-flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container text-primary font-label-ui text-body-sm font-semibold hover:bg-surface-container-high transition-colors" title="Tambah 15 Detik" type="button">
+<span class="material-symbols-outlined text-[17px]">more_time</span>
+<span>+15s</span>
+</button>
+<!-- Kunci Hasil Ronde -->
+<button class="inline-flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container text-outline-variant font-label-ui text-body-sm font-medium opacity-50 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[17px]">published_with_changes</span>
+<span>Kunci hasil</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Grid 3 Kartu Metrik Ringkas -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<!-- Card 1: Sudah Mengirim -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant text-[12px] tracking-wider">Sudah Mengirim</span>
+<span class="material-symbols-outlined text-primary text-[18px]">send</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-tabular-numeric text-tabular-numeric text-on-surface font-bold">38</span>
+<span class="font-label-ui text-body-sm text-on-surface-variant">dari 50 peserta</span>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-1">
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full transition-all duration-500 shadow-[0_0_8px_rgba(200,16,46,0.6)]" style="width: 76%;"></div>
+</div>
+<div class="flex justify-between font-label-ui text-[11px] text-on-surface-variant">
+<span>Kelengkapan</span>
+<span class="font-semibold text-on-surface">76,0%</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Jawaban Benar -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant text-[12px] tracking-wider">Jawaban Benar</span>
+<span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-tabular-numeric text-tabular-numeric text-emerald-400 font-bold">21</span>
+<span class="font-label-ui text-body-sm text-on-surface-variant">Akurasi 55,2%</span>
+</div>
+<!-- Visual Sparkline Benar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1 font-label-ui text-[11px] text-emerald-400 font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>Di atas target (50%)</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant text-[11px]">21/38 Lolos</span>
+</div>
+</div>
+<!-- Card 3: Belum Mengirim -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant text-[12px] tracking-wider">Belum Mengirim</span>
+<span class="material-symbols-outlined text-amber-400 text-[18px]">hourglass_top</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-tabular-numeric text-tabular-numeric text-amber-400 font-bold">12</span>
+<span class="font-label-ui text-body-sm text-on-surface-variant">Dalam pengerjaan</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-ui text-[11px] text-on-surface-variant">2 Meja idle/inaktif</span>
+<span class="font-label-caps text-label-caps text-amber-400 text-[11px]">24,0% Sisa</span>
+</div>
+</div>
+</div>
+<!-- Quick Monitoring Widget: Sebaran Waktu Submit & Aktivitas Meja -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Widget Histogram Sebaran Submit -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface">Sebaran Waktu Submit</span>
+<span class="font-label-caps text-label-caps text-primary text-[11px]">Puncak: 12s - 20s</span>
+</div>
+<!-- Compact Inline Histogram SVG -->
+<div class="h-24 w-full flex items-end justify-between gap-1.5 pt-2">
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full bg-surface-container-high group-hover:bg-primary/40 rounded-t h-4 transition-colors"></div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">0-5s</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full bg-surface-container-high group-hover:bg-primary/40 rounded-t h-8 transition-colors"></div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">6-10s</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full bg-primary-container rounded-t h-20 transition-all shadow-[0_0_12px_rgba(200,16,46,0.3)]"></div>
+<span class="font-label-caps text-[10px] text-primary font-bold">12-16s</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full bg-primary-container/80 rounded-t h-16 transition-all"></div>
+<span class="font-label-caps text-[10px] text-on-surface font-semibold">17-20s</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full bg-surface-container-high group-hover:bg-primary/40 rounded-t h-10 transition-colors"></div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">21-25s</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full bg-surface-container-high group-hover:bg-primary/40 rounded-t h-5 transition-colors"></div>
+<span class="font-label-caps text-[10px] text-on-surface-variant">&gt;25s</span>
+</div>
+</div>
+<span class="font-label-ui text-body-sm text-on-surface-variant mt-2 text-[12px]">Rerata waktu submisi babak: <strong>14,62 detik</strong></span>
+</div>
+<!-- Widget Tingkat Aktivitas Peserta -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface">Tingkat Aktivitas Peserta</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant text-[11px]">Real-Time Pulse</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-caps text-primary font-bold text-[12px]">Meja #014</span>
+<span class="text-on-surface-variant text-[12px] truncate max-w-[120px]">Menyusun matriks ordo 3</span>
+</div>
+<span class="font-label-ui text-on-surface text-[11px] font-medium">Baru saja</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span class="font-label-caps text-on-surface font-bold text-[12px]">Meja #027</span>
+<span class="text-on-surface-variant text-[12px] truncate max-w-[120px]">Memvalidasi determinan</span>
+</div>
+<span class="font-label-ui text-on-surface-variant text-[11px]">3 detik lalu</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-label-caps text-emerald-400 font-bold text-[12px]">Meja #009</span>
+<span class="text-on-surface-variant text-[12px] truncate max-w-[120px]">Kunci jawaban terkirim</span>
+</div>
+<span class="font-label-ui text-on-surface-variant text-[11px]">6 detik lalu</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Kolom Kanan: Feed Kiriman Terbaru (lg:col-span-4 ≈ 35%) -->
+<div class="lg:col-span-4 flex flex-col rounded-xl bg-surface-container-lowest shadow-md overflow-hidden">
+<!-- Panel Header & Filter -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-container"></span>
+</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-wider leading-none">Kiriman Terbaru</h2>
+</div>
+<span class="font-label-caps text-label-caps text-primary bg-primary-container/20 px-2 py-0.5 rounded text-[11px]">38 Kiriman Masuk</span>
+</div>
+<!-- Filter / Sort Toggle Buttons -->
+<div class="grid grid-cols-3 gap-1 p-1 bg-surface-container-lowest rounded-lg">
+<button class="py-1 text-center font-label-ui text-[12px] font-semibold rounded bg-surface-container-high text-on-surface shadow-sm" type="button">Semua</button>
+<button class="py-1 text-center font-label-ui text-[12px] font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded transition-colors" type="button">Hanya Benar</button>
+<button class="py-1 text-center font-label-ui text-[12px] font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded transition-colors" type="button">Hanya Salah</button>
+</div>
+</div>
+<!-- Feed Rows List Container (Dense, High-Readability) -->
+<div class="flex flex-col divide-y divide-surface-container-high overflow-y-auto max-h-[580px]">
+<!-- Row 1 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Nadia Putri</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#007</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">Sistem Informasi</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">42,50</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Benar
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">12,48s (10:44:12)</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Bagas Pratama</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#012</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">Teknik Industri</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">43,10</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950/80 text-rose-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">close</span> Salah
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">13,02s (10:44:13)</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Salsa Rahma</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#033</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">Manajemen</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">42,50</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Benar
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">13,77s (10:44:14)</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Ahmad Zaki Pratama</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#042</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">Teknik Informatika</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">12,50</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950/80 text-rose-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">close</span> Salah
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">14,15s (10:44:14)</span>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Fajar Nugroho</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#018</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">Teknik Logistik</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">42,50</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Benar
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">14,80s (10:44:15)</span>
+</div>
+</div>
+<!-- Row 6 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Dimas Aditya</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#005</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">Akuntansi</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">40,80</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950/80 text-rose-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">close</span> Salah
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">15,22s (10:44:16)</span>
+</div>
+</div>
+<!-- Row 7 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Rania Anindya</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#029</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">DKV</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">42,50</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">check</span> Benar
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">15,64s (10:44:16)</span>
+</div>
+</div>
+<!-- Row 8 -->
+<div class="p-space-sm flex items-center justify-between gap-space-sm hover:bg-surface-container-high/40 transition-colors">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-ui text-label-ui font-semibold text-on-surface truncate">Kevin Sanjaya</span>
+<span class="font-label-caps text-primary text-[10px] font-bold">#022</span>
+</div>
+<span class="font-label-ui text-[11px] text-on-surface-variant truncate">Teknologi Informasi</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-caps text-[11px] text-on-surface-variant">Jawaban:</span>
+<span class="font-tabular-numeric text-on-surface font-bold text-xs bg-surface-container-high px-1.5 py-0.2 rounded">44,00</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950/80 text-rose-400 font-label-caps text-[10px] tracking-wider uppercase font-bold">
+<span class="material-symbols-outlined text-[12px]">close</span> Salah
+            </span>
+<span class="font-label-caps text-[11px] text-on-surface-variant tabular-nums">16,10s (10:44:17)</span>
+</div>
+</div>
+</div>
+<!-- Panel Footer Status -->
+<div class="px-space-md py-space-xs bg-surface-container-low flex items-center justify-between font-label-ui text-[12px] text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary">sync</span>
+<span>Menampilkan 8 dari 38 kiriman</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-on-surface font-medium">Auto-scroll aktif</span>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
