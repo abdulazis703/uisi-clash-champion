@@ -60,7 +60,7 @@ export default function Avatar({
         } ${tone} ${className}`}
         style={{
           ...shapeStyle,
-          fontSize: Math.max(12, Math.floor(size * 0.4)),
+          fontSize: typeof size === 'number' ? Math.max(12, Math.floor(size * 0.4)) : 28,
         }}
         title={nama}
       >
