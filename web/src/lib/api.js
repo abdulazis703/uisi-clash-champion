@@ -539,7 +539,59 @@ export async function adminControlRound(pin, roundId, action) {
       p_round_id: roundId,
       p_action: action,
     });
-    if (error) throw new Error(error.message);
+
+    if (error) {
+      // Fallback if deployed Supabase RPC still lacks WHERE clause (pg_safeupdate)
+      if (action === 'aktifkan' && error.message?.includes('UPDATE requires a WHERE clause')) {
+        await verifyPin(pin);
+
+        const { data: targetRound, error: fetchErr } = await supabase
+          .from('rounds')
+          .select('*')
+          .eq('id', roundId)
+          .single();
+        if (fetchErr || !targetRound) {
+          throw new Error(fetchErr?.message || 'Ronde tidak ditemukan');
+        }
+
+        // Deactivate other rounds with explicit WHERE (.neq)
+        const { error: deactErr } = await supabase
+          .from('rounds')
+          .update({ pengiriman: 'tutup', status: 'draft' })
+          .neq('id', roundId)
+          .eq('status', 'aktif');
+
+        const { error: closeErr } = await supabase
+          .from('rounds')
+          .update({ pengiriman: 'tutup' })
+          .neq('id', roundId)
+          .eq('pengiriman', 'buka');
+
+        // Activate selected round with explicit WHERE (.eq)
+        const { data: updatedRound, error: actErr } = await supabase
+          .from('rounds')
+          .update({ status: 'aktif', pengiriman: 'tutup' })
+          .eq('id', roundId)
+          .select()
+          .single();
+
+        if (deactErr || closeErr || actErr) {
+          throw new Error(
+            'Fungsi admin_control_round di Supabase perlu diperbarui (UPDATE requires a WHERE clause). Jalankan SQL update fungsi di Supabase SQL Editor.'
+          );
+        }
+
+        if (targetRound.babak_id) {
+          await supabase.from('babak').update({ status: 'draft' }).neq('id', targetRound.babak_id);
+          await supabase.from('babak').update({ status: 'aktif' }).eq('id', targetRound.babak_id);
+        }
+
+        return { success: true, round: updatedRound };
+      }
+
+      throw new Error(error.message);
+    }
+
     return data;
   }
 
