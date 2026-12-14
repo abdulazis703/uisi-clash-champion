@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   PlayCircle,
   Users,
@@ -6,6 +6,7 @@ import {
   Lock,
   Unlock,
   CheckCircle,
+  AlertCircle,
   Terminal,
   FileSpreadsheet,
   Radio,
@@ -59,6 +60,9 @@ export default function KontrolLangsung({ authSession = null, onLogout }) {
   const [activeTab, setActiveTab] = useState('display-panitia'); // 'kontrol' | 'display-panitia'
   const [isPractice, setIsPractice] = useState(false);
   const [actionMsg, setActionMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [activatingRoundId, setActivatingRoundId] = useState(null);
+  const selectedBabakIdRef = useRef(1);
   const [showManualModal, setShowManualModal] = useState(false);
   const [manualPartId, setManualPartId] = useState('');
   const [manualNilai, setManualNilai] = useState('');
@@ -78,6 +82,7 @@ export default function KontrolLangsung({ authSession = null, onLogout }) {
       }
       const bId = targetBabakId ?? active?.babak_id ?? 1;
       setSelectedBabakId(bId);
+      selectedBabakIdRef.current = bId;
       const [rList, pRows] = await Promise.all([
         getRoundsByBabak(bId),
         getPanitiaLeaderboard(pin, active?.id || round.id).catch(() => []),
@@ -93,12 +98,11 @@ export default function KontrolLangsung({ authSession = null, onLogout }) {
     loadData();
 
     const unsubscribe = subscribeToArena({
-      onRoundUpdate: (newRound) => {
-        setRound((prev) => ({ ...prev, ...newRound }));
-        loadData();
+      onRoundUpdate: () => {
+        loadData(selectedBabakIdRef.current);
       },
-      onAttemptUpdate: () => loadData(selectedBabakId),
-      onQualificationUpdate: () => loadData(selectedBabakId),
+      onAttemptUpdate: () => loadData(selectedBabakIdRef.current),
+      onQualificationUpdate: () => loadData(selectedBabakIdRef.current),
     });
 
     return () => unsubscribe();
@@ -106,6 +110,7 @@ export default function KontrolLangsung({ authSession = null, onLogout }) {
 
   const handleSelectBabak = async (babakId) => {
     setSelectedBabakId(babakId);
+    selectedBabakIdRef.current = babakId;
     try {
       const rList = await getRoundsByBabak(babakId);
       setBabakRounds(rList);
@@ -115,21 +120,34 @@ export default function KontrolLangsung({ authSession = null, onLogout }) {
   };
 
   const handleRoundAction = async (action, targetRoundId = round.id) => {
+    setErrorMsg('');
+    if (action === 'aktifkan') {
+      setActivatingRoundId(targetRoundId);
+    }
     try {
       if (action === 'tutup' && !window.confirm('Tutup pengiriman untuk semua peserta?')) {
         return;
       }
       const res = await adminControlRound(pin, targetRoundId, action);
-      if (res.round) setRound(res.round);
+      if (res.round) {
+        setRound((prev) => ({ ...prev, ...res.round }));
+      }
       setActionMsg(
         action === 'aktifkan'
           ? `Ronde ${res.round?.nama || targetRoundId} diaktifkan (pengiriman ronde sebelumnya otomatis ditutup)`
           : `Aksi ${action} berhasil dilakukan`
       );
       setTimeout(() => setActionMsg(''), 3500);
-      await loadData(action === 'aktifkan' ? res.round?.babak_id : selectedBabakId);
+      await loadData(action === 'aktifkan' ? res.round?.babak_id : selectedBabakIdRef.current);
     } catch (err) {
-      alert(err.message);
+      const msg = err?.message || 'Gagal memperbarui status ronde';
+      console.error('Gagal kontrol ronde:', err);
+      setErrorMsg(msg);
+      alert(`Gagal memperbarui ronde: ${msg}`);
+    } finally {
+      if (action === 'aktifkan') {
+        setActivatingRoundId(null);
+      }
     }
   };
 
@@ -361,8 +379,24 @@ export default function KontrolLangsung({ authSession = null, onLogout }) {
         <main className="flex-1 p-6 flex flex-col gap-6 overflow-y-auto">
           {actionMsg && (
             <div className="p-3 rounded-xl bg-ok-bg border border-ok/30 text-ok text-xs font-semibold flex items-center gap-2">
-              <CheckCircle className="w-4 h-4" />
+              <CheckCircle className="w-4 h-4 shrink-0" />
               <span>{actionMsg}</span>
+            </div>
+          )}
+
+          {errorMsg && (
+            <div className="p-3 rounded-xl bg-red-900/40 border border-red-500/60 text-red-200 text-xs font-semibold flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                <span>{errorMsg}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setErrorMsg('')}
+                className="text-[11px] underline text-red-300 hover:text-white shrink-0"
+              >
+                Tutup
+              </button>
             </div>
           )}
 
@@ -560,10 +594,11 @@ export default function KontrolLangsung({ authSession = null, onLogout }) {
                     ) : (
                       <button
                         type="button"
+                        disabled={activatingRoundId === r.id}
                         onClick={() => handleRoundAction('aktifkan', r.id)}
-                        className="px-2.5 py-1.5 rounded-lg bg-black-800 hover:bg-red-600 text-text border border-line font-headline text-[10px] uppercase transition-colors shrink-0"
+                        className="px-2.5 py-1.5 rounded-lg bg-black-800 hover:bg-red-600 disabled:opacity-60 disabled:cursor-wait text-text border border-line font-headline text-[10px] uppercase transition-colors shrink-0 cursor-pointer"
                       >
-                        Jadikan Aktif
+                        {activatingRoundId === r.id ? 'Mengaktifkan...' : 'Jadikan Aktif'}
                       </button>
                     )}
                   </div>

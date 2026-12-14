@@ -166,8 +166,9 @@ export default function LeaderboardFinal({ roundId = 1 }) {
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
+          backdropFilter: 'brightness(1.18)',
           background:
-            'radial-gradient(circle at center, rgba(11, 8, 9, 0.20) 0%, rgba(11, 8, 9, 0.55) 100%)',
+            'radial-gradient(circle at center, rgba(11, 8, 9, 0.04) 0%, rgba(11, 8, 9, 0.28) 100%)',
         }}
       />
 

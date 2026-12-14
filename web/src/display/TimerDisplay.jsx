@@ -65,8 +65,9 @@ export default function TimerDisplay() {
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
+          backdropFilter: 'brightness(1.18)',
           background:
-            'radial-gradient(circle at center, rgba(11, 8, 9, 0.25) 0%, rgba(11, 8, 9, 0.65) 100%)',
+            'radial-gradient(circle at center, rgba(11, 8, 9, 0.06) 0%, rgba(11, 8, 9, 0.34) 100%)',
         }}
       />
 

@@ -742,12 +742,14 @@ BEGIN
         WHEN status = 'aktif' AND EXISTS (SELECT 1 FROM attempts a WHERE a.round_id = rounds.id) THEN 'selesai'
         WHEN status = 'aktif' THEN 'draft'
         ELSE status
-      END;
+      END
+    WHERE id IS NOT NULL;
 
     -- Sinkronkan status babak aktif
     IF v_round.babak_id IS NOT NULL THEN
       UPDATE babak
-      SET status = CASE WHEN id = v_round.babak_id THEN 'aktif' ELSE 'draft' END;
+      SET status = CASE WHEN id = v_round.babak_id THEN 'aktif' ELSE 'draft' END
+      WHERE id IS NOT NULL;
     END IF;
   ELSIF p_action = 'buka' THEN
     SELECT count(*) INTO v_attempt_count FROM attempts WHERE round_id = p_round_id;
