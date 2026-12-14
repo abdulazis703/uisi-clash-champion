@@ -215,7 +215,13 @@ export async function verifyPin(pin) {
   if (isConfigured) {
     const { data, error } = await supabase.rpc('verify_pin', { p_pin: pin });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   if (pin === '202799') {
@@ -242,7 +248,13 @@ export async function submitAnswer({ participantId, kodeAkses, roundId, nilai, s
     });
 
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   const cleanVal = String(nilai).trim().replace(',', '.');
@@ -278,11 +290,46 @@ export async function submitAnswer({ participantId, kodeAkses, roundId, nilai, s
   return {
     status: isCorrect ? 'benar' : 'salah',
     benar: isCorrect,
+    is_correct: isCorrect,
     rank: isCorrect ? 1 : Math.min(localState.attempts.length, 4),
     ms_sejak_buka: msBuka,
     detik,
     attempt_id: newAttempt.id,
   };
+}
+
+export async function getParticipantAttempts(participantId, roundId) {
+  if (!participantId || !roundId) return [];
+
+  if (isConfigured) {
+    const { data, error } = await supabase
+      .from('attempts')
+      .select('id, nilai, benar, submitted_at')
+      .eq('participant_id', participantId)
+      .eq('round_id', roundId)
+      .order('submitted_at', { ascending: false })
+      .limit(30);
+
+    if (error) throw new Error(error.message);
+    return (data || []).map((a) => ({
+      id: a.id,
+      jawaban: a.nilai,
+      waktu: new Date(a.submitted_at).toLocaleTimeString('id-ID'),
+      is_correct: Boolean(a.benar),
+      status: a.benar ? 'benar' : 'salah',
+    }));
+  }
+
+  return localState.attempts
+    .filter((a) => a.participant_id === participantId && a.round_id === roundId)
+    .sort((a, b) => new Date(b.submitted_at) - new Date(a.submitted_at))
+    .map((a) => ({
+      id: a.id,
+      jawaban: a.nilai,
+      waktu: new Date(a.submitted_at).toLocaleTimeString('id-ID'),
+      is_correct: Boolean(a.benar),
+      status: a.benar ? 'benar' : 'salah',
+    }));
 }
 
 // -----------------------------------------------------------------------------
@@ -349,7 +396,13 @@ export async function manageRound(pin, babakId, action, { roundId = null, nama =
       p_jenis_jawaban: jenisJawaban,
     });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   const babak = localState.babakList.find((b) => b.id === babakId);
@@ -420,7 +473,13 @@ export async function updateBabakConfig(pin, babakId, { modeLolos, kuotaLolos, p
       p_per_prodi: perProdi,
     });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   if (pin !== '202799') {
@@ -458,7 +517,13 @@ export async function saveRoundKey(pin, roundId, kunci) {
       p_kunci: kunci,
     });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   if (pin !== '202799') {
@@ -491,7 +556,13 @@ export async function finalizeRound(pin, roundId) {
       p_round_id: roundId,
     });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   if (pin !== '202799') {
@@ -995,7 +1066,13 @@ export async function adminManualSubmit(pin, participantId, roundId, nilai) {
       p_nilai: nilai,
     });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   await submitAnswer({
@@ -1023,7 +1100,13 @@ export async function adminReleaseParticipant(pin, participantId) {
       p_participant_id: participantId,
     });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   localState.auditLogs.unshift({
@@ -1043,7 +1126,13 @@ export async function togglePracticeMode(pin, isPractice) {
       p_is_practice: isPractice,
     });
     if (error) throw new Error(error.message);
-    return data;
+    const isCorrect = Boolean(data?.is_correct ?? data?.benar ?? data?.status === 'benar');
+    return {
+      ...data,
+      is_correct: isCorrect,
+      benar: isCorrect,
+      status: isCorrect ? 'benar' : 'salah',
+    };
   }
 
   localState.isPractice = isPractice;

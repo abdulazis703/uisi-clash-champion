@@ -56,7 +56,7 @@ export default function PopupHasilSalah({
               className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_6px_18px_rgba(220,38,38,0.4)]"
             />
             <h2 className="font-headline text-xl sm:text-2xl font-extrabold uppercase tracking-wider leading-tight bg-gradient-to-b from-[#FFF8E7] via-[#FCA5A5] to-[#EF4444] bg-clip-text text-transparent drop-shadow-[0_0_14px_rgba(239,68,68,0.45)]">
-              Belum Tepat
+              Jawaban Kurang Tepat
             </h2>
             <p className="text-[11px] sm:text-xs text-[#F3D08A]/85 leading-relaxed max-w-[235px]">
               Coba lagi selagi waktu masih ada. Periksa kembali perhitunganmu sebelum mengirim ulang.

@@ -432,28 +432,6 @@ BEGIN
     END IF;
   END IF;
 
-  SELECT EXISTS (
-    SELECT 1 FROM attempts
-    WHERE round_id = p_round_id AND participant_id = p_participant_id AND benar = true
-  ) INTO v_already_correct;
-
-  IF v_already_correct THEN
-    SELECT id, ms_sejak_buka INTO v_attempt_id, v_ms_sejak_buka
-    FROM attempts
-    WHERE round_id = p_round_id AND participant_id = p_participant_id AND benar = true
-    LIMIT 1;
-
-    v_detik_text := to_char(round(v_ms_sejak_buka / 1000.0, 2), 'FM999990.00');
-    RETURN jsonb_build_object(
-      'status', 'benar',
-      'benar', true,
-      'rank', 1,
-      'ms_sejak_buka', v_ms_sejak_buka,
-      'detik', replace(v_detik_text, '.', ','),
-      'message', 'Jawabanmu benar dan sudah tercatat'
-    );
-  END IF;
-
   SELECT submitted_at INTO v_last_attempt_at
   FROM attempts
   WHERE round_id = p_round_id AND participant_id = p_participant_id
@@ -493,7 +471,9 @@ BEGIN
     END IF;
 
     v_nilai_num := v_clean_nilai::DOUBLE PRECISION;
-    v_selisih_e6 := round(abs(v_nilai_num - v_secret.kunci_num) * 1000000)::BIGINT;
+    v_selisih_e6 := round(
+      abs(v_nilai_num - coalesce(v_secret.kunci_num, trim(replace(v_secret.kunci, ',', '.'))::DOUBLE PRECISION)) * 1000000
+    )::BIGINT;
     v_benar := (v_selisih_e6 = 0);
 
   ELSIF v_round.jenis_jawaban = 'huruf' THEN
@@ -557,6 +537,7 @@ BEGIN
   RETURN jsonb_build_object(
     'status', CASE WHEN v_benar THEN 'benar' ELSE 'salah' END,
     'benar', v_benar,
+    'is_correct', v_benar,
     'rank', coalesce(v_rank, 1),
     'ms_sejak_buka', v_ms_sejak_buka,
     'detik', replace(v_detik_text, '.', ','),

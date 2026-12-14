@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { RotateCcw, History, ChevronDown, ChevronUp, Send, Delete, AlertCircle } from 'lucide-react';
 import Avatar from '../components/Avatar';
 import PopupHasilBenar from './PopupHasilBenar';
@@ -7,6 +7,7 @@ import StatusAkhir from './StatusAkhir';
 import {
   submitAnswer,
   getActiveRound,
+  getParticipantAttempts,
   getParticipantEligibility,
   subscribeToArena,
 } from '../lib/api';
@@ -42,12 +43,24 @@ export default function IsiJawaban({
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [eligibility, setEligibility] = useState({ eligible: true, finalStatus: null, message: null });
+  const activeRoundIdRef = useRef(null);
 
   const syncRoundAndEligibility = async () => {
     try {
       const r = await getActiveRound();
       if (r) {
+        const roundChanged = activeRoundIdRef.current !== r.id;
+        activeRoundIdRef.current = r.id;
         setRound((prev) => ({ ...prev, ...r }));
+
+        if (roundChanged) {
+          setVal('');
+          setPopupState(null);
+          setErrorMessage('');
+          const attempts = await getParticipantAttempts(participant.id, r.id).catch(() => []);
+          setHistory(attempts);
+        }
+
         const elig = await getParticipantEligibility(participant.id, r);
         setEligibility(elig);
       }
@@ -57,12 +70,17 @@ export default function IsiJawaban({
   };
 
   useEffect(() => {
+    activeRoundIdRef.current = null;
     syncRoundAndEligibility();
     const unsub = subscribeToArena({
       onRoundUpdate: () => syncRoundAndEligibility(),
       onQualificationUpdate: () => syncRoundAndEligibility(),
     });
-    return () => unsub();
+    const pollTimer = setInterval(syncRoundAndEligibility, 4000);
+    return () => {
+      unsub();
+      clearInterval(pollTimer);
+    };
   }, [participant.id]);
 
   const handleKeyPress = (char) => {
@@ -110,11 +128,13 @@ export default function IsiJawaban({
         sumber: 'peserta',
       });
 
+      const isCorrect = res?.is_correct === true || res?.benar === true || res?.status === 'benar';
       const newEntry = {
         id: res.attempt_id || Date.now(),
         jawaban: val,
         waktu: new Date().toLocaleTimeString('id-ID'),
-        status: res.status,
+        is_correct: isCorrect,
+        status: isCorrect ? 'benar' : 'salah',
       };
 
       setHistory((prev) => [newEntry, ...prev]);
@@ -123,7 +143,7 @@ export default function IsiJawaban({
         waktu: res.detik || '12,48',
       });
 
-      setPopupState(res.status);
+      setPopupState(isCorrect ? 'benar' : 'salah');
 
       if (onKirim) {
         onKirim(val, res);
