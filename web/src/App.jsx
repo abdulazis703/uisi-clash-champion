@@ -14,6 +14,7 @@ import PapanProdi from './display/PapanProdi';
 import Podium from './display/Podium';
 import KontrolLangsung from './admin/KontrolLangsung';
 import KunciJawabanSuperadmin from './superadmin/KunciJawabanSuperadmin';
+import LoginPanitia from './components/LoginPanitia';
 import {
   Layers,
   Smartphone,
@@ -61,6 +62,33 @@ export default function App() {
     foto_path: '/photos/abdul-azis.jpg',
     meja: '01',
   });
+
+  const [panitiaSession, setPanitiaSession] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('ucc_panitia_session');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const handlePanitiaLogin = (session) => {
+    setPanitiaSession(session);
+    try {
+      sessionStorage.setItem('ucc_panitia_session', JSON.stringify(session));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const handlePanitiaLogout = () => {
+    setPanitiaSession(null);
+    try {
+      sessionStorage.removeItem('ucc_panitia_session');
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const isDisplayMode = activeScreen.startsWith('d');
 
@@ -268,8 +296,18 @@ export default function App() {
         {activeScreen === 'd4' && <LeaderboardFinal />}
         {activeScreen === 'd5' && <PapanProdi />}
         {activeScreen === 'd10' && <Podium />}
-        {activeScreen === 'a2' && <KontrolLangsung />}
-        {activeScreen === 's1' && <KunciJawabanSuperadmin />}
+        {activeScreen === 'a2' &&
+          (panitiaSession ? (
+            <KontrolLangsung authSession={panitiaSession} onLogout={handlePanitiaLogout} />
+          ) : (
+            <LoginPanitia targetRole="admin" onSuccess={handlePanitiaLogin} />
+          ))}
+        {activeScreen === 's1' &&
+          (panitiaSession && panitiaSession.role === 'superadmin' ? (
+            <KunciJawabanSuperadmin authSession={panitiaSession} onLogout={handlePanitiaLogout} />
+          ) : (
+            <LoginPanitia targetRole="superadmin" onSuccess={handlePanitiaLogin} />
+          ))}
       </div>
 
       {/* Floating Detailed Screen Selector (Also hidden during Clean Broadcast Mode) */}

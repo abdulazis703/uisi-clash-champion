@@ -868,6 +868,11 @@ BEGIN
       'tampilkan_foto', r.tampilkan_foto,
       'jumlah_tepat', r.jumlah_tepat,
       'ronde_dijawab', r.ronde_dijawab,
+      'skor', CASE
+        WHEN r.has_attempt = 1 THEN
+          replace(to_char(round(greatest(0, 100.0 - (coalesce(r.selisih_e6, 0) / 1000000.0)), 1), 'FM999990.0'), '.', ',')
+        ELSE NULL
+      END,
       'jawaban', CASE WHEN v_is_final THEN r.nilai ELSE NULL END,
       'selisih', CASE
         WHEN v_is_final AND r.selisih_e6 IS NOT NULL THEN
@@ -1142,6 +1147,142 @@ BEGIN
 END;
 $$;
 
+-- -----------------------------------------------------------------------------
+-- RPC 13: get_panitia_leaderboard (Admin & Superadmin only)
+-- Menampilkan hasil inputan peserta, selisih terhadap kunci, skor, dan status lulus/tidak lulus
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION get_panitia_leaderboard(
+  p_pin TEXT,
+  p_round_id INTEGER
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  v_account RECORD;
+  v_round RECORD;
+  v_result JSONB;
+BEGIN
+  SELECT * INTO v_account FROM internal_verify_account(p_pin);
+  IF v_account.id IS NULL THEN
+    RAISE EXCEPTION 'Akses ditolak: PIN Panitia tidak valid';
+  END IF;
+
+  SELECT * INTO v_round FROM rounds WHERE id = p_round_id;
+  IF v_round.id IS NULL THEN
+    RETURN jsonb_build_array();
+  END IF;
+
+  WITH babak_rounds AS (
+    SELECT id FROM rounds
+    WHERE (v_round.babak_id IS NOT NULL AND babak_id = v_round.babak_id)
+       OR (v_round.babak_id IS NULL AND id = p_round_id)
+  ),
+  best_per_round AS (
+    SELECT DISTINCT ON (a.round_id, a.participant_id)
+      a.round_id,
+      a.participant_id,
+      a.nilai,
+      a.selisih_e6,
+      a.ms_sejak_buka,
+      a.benar,
+      a.id AS first_id
+    FROM attempts a
+    JOIN babak_rounds br ON br.id = a.round_id
+    ORDER BY a.round_id, a.participant_id, a.selisih_e6 ASC, a.ms_sejak_buka ASC, a.id ASC
+  ),
+  agg_scores AS (
+    SELECT
+      participant_id,
+      count(*) AS ronde_dijawab,
+      count(*) FILTER (WHERE benar = true) AS jumlah_tepat,
+      sum(selisih_e6)::BIGINT AS total_selisih_e6,
+      sum(ms_sejak_buka)::BIGINT AS total_ms,
+      min(first_id) AS first_id,
+      max(nilai) FILTER (WHERE round_id = p_round_id) AS current_nilai
+    FROM best_per_round
+    GROUP BY participant_id
+  ),
+  participant_scores AS (
+    SELECT
+      p.id AS participant_id,
+      p.nama,
+      p.prodi_id,
+      coalesce(pr.nama, 'UISI') AS prodi,
+      p.nim,
+      p.foto_path,
+      ags.current_nilai AS nilai,
+      coalesce(ags.jumlah_tepat, 0) AS jumlah_tepat,
+      coalesce(ags.ronde_dijawab, 0) AS ronde_dijawab,
+      ags.total_selisih_e6 AS selisih_e6,
+      ags.total_ms AS ms_sejak_buka,
+      ags.first_id,
+      q.lolos,
+      CASE WHEN ags.participant_id IS NOT NULL THEN 1 ELSE 0 END AS has_attempt
+    FROM participants p
+    LEFT JOIN prodi pr ON pr.id = p.prodi_id
+    LEFT JOIN agg_scores ags ON ags.participant_id = p.id
+    LEFT JOIN qualifications q ON q.round_id = p_round_id AND q.participant_id = p.id
+    WHERE p.aktif = true
+  ),
+  ranked AS (
+    SELECT
+      ps.*,
+      row_number() OVER (
+        ORDER BY ps.has_attempt DESC, ps.jumlah_tepat DESC, ps.selisih_e6 ASC NULLS LAST, ps.ms_sejak_buka ASC NULLS LAST, ps.first_id ASC NULLS LAST, ps.nama ASC
+      ) AS rank,
+      row_number() OVER (
+        PARTITION BY ps.prodi_id
+        ORDER BY ps.has_attempt DESC, ps.jumlah_tepat DESC, ps.selisih_e6 ASC NULLS LAST, ps.ms_sejak_buka ASC NULLS LAST, ps.first_id ASC NULLS LAST, ps.nama ASC
+      ) AS prodi_rank
+    FROM participant_scores ps
+  )
+  SELECT jsonb_agg(
+    jsonb_build_object(
+      'rank', r.rank,
+      'prodi_rank', r.prodi_rank,
+      'participant_id', r.participant_id,
+      'nama', r.nama,
+      'prodi', r.prodi,
+      'nim', r.nim,
+      'foto_path', r.foto_path,
+      'jawaban', r.nilai,
+      'selisih', CASE
+        WHEN r.selisih_e6 IS NOT NULL THEN
+          CASE
+            WHEN r.selisih_e6 = 0 THEN '0,00'
+            ELSE replace(to_char(r.selisih_e6 / 1000000.0, 'FM999990.00'), '.', ',')
+          END
+        ELSE NULL
+      END,
+      'skor', CASE
+        WHEN r.has_attempt = 1 THEN
+          replace(to_char(round(greatest(0, 100.0 - (coalesce(r.selisih_e6, 0) / 1000000.0)), 1), 'FM999990.0'), '.', ',')
+        ELSE NULL
+      END,
+      'waktu_detik', CASE
+        WHEN r.ms_sejak_buka IS NOT NULL THEN
+          replace(to_char(round(r.ms_sejak_buka / 1000.0, 2), 'FM999990.00'), '.', ',')
+        ELSE NULL
+      END,
+      'lulus', coalesce(
+        r.lolos,
+        CASE
+          WHEN v_round.mode_lolos = 'per_prodi' THEN (r.prodi_rank <= 2)
+          WHEN v_round.mode_lolos = 'benar' THEN (r.jumlah_tepat > 0)
+          ELSE (r.rank <= v_round.kuota_lolos)
+        END
+      )
+    )
+    ORDER BY r.rank ASC
+  ) INTO v_result
+  FROM ranked r;
+
+  RETURN coalesce(v_result, jsonb_build_array());
+END;
+$$;
+
 -- =============================================================================
 -- SUPABASE REALTIME & PERMISSIONS (Untuk setup database dari 0)
 -- =============================================================================
@@ -1173,3 +1314,4 @@ GRANT EXECUTE ON FUNCTION toggle_practice_mode(TEXT, BOOLEAN) TO anon, authentic
 GRANT EXECUTE ON FUNCTION manage_round(TEXT, INTEGER, TEXT, INTEGER, TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION update_babak_config(TEXT, INTEGER, TEXT, INTEGER, INTEGER) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION get_superadmin_round_keys(TEXT, INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION get_panitia_leaderboard(TEXT, INTEGER) TO anon, authenticated;

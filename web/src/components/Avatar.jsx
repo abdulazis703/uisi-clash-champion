@@ -16,8 +16,16 @@ export default function Avatar({
   size = 40,
   className = '',
   showInitialFallback = true,
+  shape = 'rounded',
 }) {
   const [imgError, setImgError] = useState(false);
+
+  const isHexagon = shape === 'hexagon';
+  const hexClip = 'polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%)';
+  const shapeClass = isHexagon ? '' : 'rounded-lg border border-line';
+  const shapeStyle = isHexagon
+    ? { width: size, height: size, clipPath: hexClip }
+    : { width: size, height: size };
 
   // Compute initials: e.g. "Ahmad Zaki Pratama" -> "AZ"
   const initials = nama
@@ -38,8 +46,8 @@ export default function Avatar({
         src={src}
         alt={nama}
         onError={() => setImgError(true)}
-        className={`object-cover object-top rounded-lg border border-line ${className}`}
-        style={{ width: size, height: size }}
+        className={`object-cover object-top ${shapeClass} ${className}`}
+        style={shapeStyle}
       />
     );
   }
@@ -47,8 +55,13 @@ export default function Avatar({
   if (showInitialFallback) {
     return (
       <div
-        className={`flex items-center justify-center font-headline text-text font-bold select-none rounded-lg border border-line/60 shadow-inner ${tone} ${className}`}
-        style={{ width: size, height: size, fontSize: Math.max(12, Math.floor(size * 0.42)) }}
+        className={`flex items-center justify-center font-headline text-text font-bold select-none shadow-inner ${
+          isHexagon ? '' : 'rounded-lg border border-line/60'
+        } ${tone} ${className}`}
+        style={{
+          ...shapeStyle,
+          fontSize: Math.max(12, Math.floor(size * 0.4)),
+        }}
         title={nama}
       >
         {initials}
@@ -60,8 +73,8 @@ export default function Avatar({
     <img
       src="/assets/avatar-default.webp"
       alt={nama}
-      className={`object-cover object-top rounded-lg border border-line ${className}`}
-      style={{ width: size, height: size }}
+      className={`object-cover object-top ${shapeClass} ${className}`}
+      style={shapeStyle}
     />
   );
 }

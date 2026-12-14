@@ -682,6 +682,10 @@ export async function getDisplayLeaderboard(roundId) {
         ? item.jumlah_tepat > 0
         : globalRank <= (targetRound.kuota_lolos || 20);
 
+    const skorVal = item.hasAttempt
+      ? Math.max(0, 100 - item.selisih_e6 / 1000000).toFixed(1).replace('.', ',')
+      : null;
+
     return {
       rank: globalRank,
       prodi_rank: pRank,
@@ -694,6 +698,7 @@ export async function getDisplayLeaderboard(roundId) {
       tampilkan_foto: item.tampilkan_foto,
       jumlah_tepat: item.jumlah_tepat,
       ronde_dijawab: item.ronde_dijawab,
+      skor: skorVal,
       jawaban: isFinal && item.hasAttempt ? item.nilai : null,
       selisih:
         isFinal && item.hasAttempt
@@ -706,6 +711,32 @@ export async function getDisplayLeaderboard(roundId) {
       status_cap: isFinal && !isLolos ? 'DEATHMATCH' : null,
     };
   });
+}
+
+// -----------------------------------------------------------------------------
+// 7B. GET PANITIA LEADERBOARD (Admin & Superadmin: Inputan, Selisih, Status Lulus)
+// -----------------------------------------------------------------------------
+export async function getPanitiaLeaderboard(pin, roundId) {
+  if (isConfigured) {
+    const { data, error } = await supabase.rpc('get_panitia_leaderboard', {
+      p_pin: pin,
+      p_round_id: roundId,
+    });
+    if (error) throw new Error(error.message);
+    return data || [];
+  }
+
+  // Local fallback with full jawaban, selisih, skor, and lulus status
+  const targetRound = localState.rounds.find((r) => r.id === roundId) || getLocalActiveRound();
+  const prevFinal = targetRound.final_at;
+  targetRound.final_at = targetRound.final_at || new Date().toISOString();
+  const rows = await getDisplayLeaderboard(targetRound.id);
+  targetRound.final_at = prevFinal;
+
+  return rows.map((r) => ({
+    ...r,
+    lulus: Boolean(r.lolos),
+  }));
 }
 
 // -----------------------------------------------------------------------------

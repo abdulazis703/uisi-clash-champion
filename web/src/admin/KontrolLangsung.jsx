@@ -9,6 +9,9 @@ import {
   Terminal,
   FileSpreadsheet,
   Radio,
+  BarChart3,
+  CheckCircle2,
+  XCircle,
 } from 'lucide-react';
 import Avatar from '../components/Avatar';
 import SupabaseStatusBadge from '../components/SupabaseStatusBadge';
@@ -17,6 +20,7 @@ import {
   getActiveRound,
   getRoundsByBabak,
   getParticipants,
+  getPanitiaLeaderboard,
   adminControlRound,
   adminManualSubmit,
   adminReleaseParticipant,
@@ -25,8 +29,14 @@ import {
 } from '../lib/api';
 import { generateRekapCsv, generateRiwayatCsv, downloadCsv } from '../lib/csvService';
 
-export default function KontrolLangsung() {
-  const [pin, setPin] = useState('202711'); // Default Admin PIN
+export default function KontrolLangsung({ authSession = null, onLogout }) {
+  const [pin, setPin] = useState(authSession?.pin || '202711'); // Default Admin PIN
+
+  useEffect(() => {
+    if (authSession?.pin) {
+      setPin(authSession.pin);
+    }
+  }, [authSession?.pin]);
   const [round, setRound] = useState({
     id: 1,
     babak_id: 1,
@@ -45,6 +55,8 @@ export default function KontrolLangsung() {
   const [selectedBabakId, setSelectedBabakId] = useState(1);
   const [babakRounds, setBabakRounds] = useState([]);
   const [participants, setParticipants] = useState([]);
+  const [panitiaRows, setPanitiaRows] = useState([]);
+  const [activeTab, setActiveTab] = useState('display-panitia'); // 'kontrol' | 'display-panitia'
   const [isPractice, setIsPractice] = useState(false);
   const [actionMsg, setActionMsg] = useState('');
   const [showManualModal, setShowManualModal] = useState(false);
@@ -66,8 +78,12 @@ export default function KontrolLangsung() {
       }
       const bId = targetBabakId ?? active?.babak_id ?? 1;
       setSelectedBabakId(bId);
-      const rList = await getRoundsByBabak(bId);
+      const [rList, pRows] = await Promise.all([
+        getRoundsByBabak(bId),
+        getPanitiaLeaderboard(pin, active?.id || round.id).catch(() => []),
+      ]);
       setBabakRounds(rList);
+      setPanitiaRows(pRows);
     } catch (err) {
       console.error(err);
     }
@@ -211,13 +227,30 @@ export default function KontrolLangsung() {
               Menu Utama
             </div>
             <nav className="flex flex-col gap-1">
-              <a
-                href="#kontrol-langsung"
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-red-600 text-white font-semibold text-xs transition-all shadow-[0_0_20px_rgba(200,16,46,0.35)]"
+              <button
+                type="button"
+                onClick={() => setActiveTab('kontrol')}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left ${
+                  activeTab === 'kontrol'
+                    ? 'bg-red-600 text-white font-semibold shadow-[0_0_20px_rgba(200,16,46,0.35)]'
+                    : 'text-muted hover:text-text hover:bg-black-700 font-medium'
+                }`}
               >
                 <PlayCircle className="w-4 h-4" />
                 <span>Kontrol Langsung</span>
-              </a>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('display-panitia')}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all text-left ${
+                  activeTab === 'display-panitia'
+                    ? 'bg-red-600 text-white font-semibold shadow-[0_0_20px_rgba(200,16,46,0.35)]'
+                    : 'text-muted hover:text-text hover:bg-black-700 font-medium'
+                }`}
+              >
+                <BarChart3 className="w-4 h-4" />
+                <span>Display Panitia (Selisih & Lulus)</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setShowManualModal(true)}
@@ -294,16 +327,33 @@ export default function KontrolLangsung() {
 
           <div className="flex items-center gap-4">
             <SupabaseStatusBadge />
-            <div className="flex items-center gap-2">
-              <input
-                type="password"
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-                placeholder="PIN Admin"
-                className="w-24 px-2 py-1 rounded bg-black-700 border border-line text-xs text-text font-headline text-center"
-                title="PIN Admin untuk otorisasi aksi"
-              />
-            </div>
+            {authSession ? (
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-1 rounded bg-black-700 border border-line text-xs text-text font-headline">
+                  {authSession.nama || 'Admin'}
+                </span>
+                {onLogout && (
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="px-2.5 py-1 rounded bg-black-700 hover:bg-red-900/50 border border-line text-xs text-muted hover:text-text font-headline uppercase transition-colors"
+                  >
+                    Keluar
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <input
+                  type="password"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value)}
+                  placeholder="PIN Admin"
+                  className="w-24 px-2 py-1 rounded bg-black-700 border border-line text-xs text-text font-headline text-center"
+                  title="PIN Admin untuk otorisasi aksi"
+                />
+              </div>
+            )}
           </div>
         </header>
 
@@ -319,11 +369,30 @@ export default function KontrolLangsung() {
           {/* Status Bar & Masked Answer Key Pill */}
           <section className="flex flex-wrap items-center justify-between gap-4 backdrop-blur-md bg-[#141012]/80 p-4 rounded-xl border border-[#3A2A2D]">
             <div className="flex items-center gap-3">
-              <span className="text-xs text-muted">Dashboard Admin &gt; Kontrol Langsung</span>
-              <span className="text-line">•</span>
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-black-700">
+              <div className="flex items-center gap-1 bg-black-700 p-1 rounded-xl border border-line">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('kontrol')}
+                  className={`px-3 py-1 rounded-lg font-headline text-xs uppercase transition-all ${
+                    activeTab === 'kontrol' ? 'bg-red-600 text-white' : 'text-muted hover:text-text'
+                  }`}
+                >
+                  Kontrol Ronde
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('display-panitia')}
+                  className={`px-3 py-1 rounded-lg font-headline text-xs uppercase transition-all ${
+                    activeTab === 'display-panitia' ? 'bg-red-600 text-white' : 'text-muted hover:text-text'
+                  }`}
+                >
+                  Display Panitia
+                </button>
+              </div>
+              <span className="text-line hidden sm:inline">•</span>
+              <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded bg-black-700">
                 <span className="w-2 h-2 rounded-full bg-ok" />
-                <span className="text-xs text-text font-medium">Jam Server Realtime (PostgreSQL now())</span>
+                <span className="text-xs text-text font-medium">Jam Server (now())</span>
               </div>
             </div>
 
@@ -541,6 +610,97 @@ export default function KontrolLangsung() {
               </div>
             </div>
           </div>
+
+          {/* Display Panitia: Hasil Inputan, Selisih, Skor, dan Status Lulus / Tidak Lulus */}
+          {activeTab === 'display-panitia' && (
+            <div className="rounded-2xl backdrop-blur-md bg-[#141012]/80 border border-[#3A2A2D] overflow-hidden shadow-xl">
+              <div className="p-4 border-b border-line flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-headline text-lg uppercase text-text tracking-wide">
+                    Display Panitia · Hasil Inputan, Selisih & Kelulusan
+                  </h2>
+                  <p className="text-xs text-muted">
+                    {round.babak_nama || 'Babak Aktif'} ({round.nama}) • Menampilkan angka inputan peserta, selisih terhadap kunci, skor, dan status lulus.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-headline uppercase">
+                  <span className="px-2.5 py-1 rounded-lg bg-ok-bg text-ok border border-ok/30">
+                    Lulus: {panitiaRows.filter((r) => r.lulus).length}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-lg bg-red-700/25 text-red-300 border border-red-600/40">
+                    Tidak Lulus: {panitiaRows.filter((r) => !r.lulus).length}
+                  </span>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-line bg-black-800/80 font-headline text-xs uppercase text-muted tracking-wider">
+                      <th className="py-3 px-4 text-center w-14">Pos</th>
+                      <th className="py-3 px-4">Peserta & Prodi</th>
+                      <th className="py-3 px-4 text-center">Inputan Peserta</th>
+                      <th className="py-3 px-4 text-center">Selisih</th>
+                      <th className="py-3 px-4 text-center">Skor</th>
+                      <th className="py-3 px-4 text-center">Waktu</th>
+                      <th className="py-3 px-4 text-center">Status Kelulusan</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line/60 text-sm">
+                    {panitiaRows.map((r) => (
+                      <tr key={r.participant_id} className="hover:bg-black-700/50 transition-colors">
+                        <td className="py-2.5 px-4 text-center font-headline text-base font-bold tabular-nums text-text">
+                          {r.rank}
+                        </td>
+                        <td className="py-2.5 px-4">
+                          <div className="flex items-center gap-3">
+                            <Avatar src={r.foto_path} nama={r.nama} id={r.participant_id} size={34} />
+                            <div className="flex flex-col min-w-0">
+                              <span className="font-semibold text-text truncate">{r.nama}</span>
+                              <span className="text-xs text-muted truncate">{r.prodi}</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-4 text-center">
+                          <span className="inline-block px-2.5 py-1 rounded-lg bg-cell text-cell-ink font-headline text-sm font-bold tabular-nums min-w-[64px]">
+                            {r.jawaban || '-'}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-4 text-center">
+                          <span
+                            className={`font-headline text-sm font-bold tabular-nums ${
+                              r.selisih === '0,00' ? 'text-ok' : r.selisih ? 'text-red-300' : 'text-muted'
+                            }`}
+                          >
+                            {r.selisih || '-'}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-4 text-center font-headline text-sm font-bold tabular-nums text-text">
+                          {r.skor || '-'}
+                        </td>
+                        <td className="py-2.5 px-4 text-center font-headline text-xs tabular-nums text-muted">
+                          {r.waktu_detik ? `${r.waktu_detik} dtk` : '-'}
+                        </td>
+                        <td className="py-2.5 px-4 text-center">
+                          {r.lulus ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ok-bg text-ok border border-ok/30 font-headline text-xs uppercase font-bold">
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Lulus
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-700/25 text-red-300 border border-red-600/40 font-headline text-xs uppercase font-bold">
+                              <XCircle className="w-3.5 h-3.5" />
+                              Tidak Lulus
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {/* Participant Table with Device Release */}
           <div className="rounded-2xl backdrop-blur-md bg-[#141012]/80 border border-[#3A2A2D] overflow-hidden shadow-xl">

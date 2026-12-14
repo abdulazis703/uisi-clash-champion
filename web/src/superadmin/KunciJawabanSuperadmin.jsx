@@ -24,8 +24,14 @@ import {
   getAuditLogs,
 } from '../lib/api';
 
-export default function KunciJawabanSuperadmin() {
-  const [pin, setPin] = useState('202799');
+export default function KunciJawabanSuperadmin({ authSession = null, onLogout }) {
+  const [pin, setPin] = useState(authSession?.pin || '202799');
+
+  useEffect(() => {
+    if (authSession?.pin) {
+      setPin(authSession.pin);
+    }
+  }, [authSession?.pin]);
   const [babakList, setBabakList] = useState([]);
   const [selectedBabakId, setSelectedBabakId] = useState(1);
   const [rounds, setRounds] = useState([]);
@@ -206,22 +212,41 @@ export default function KunciJawabanSuperadmin() {
 
           <div className="flex flex-wrap items-center gap-2">
             <SupabaseStatusBadge compact />
-            <span className="text-xs text-muted font-headline uppercase">PIN:</span>
-            <input
-              type="password"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              placeholder="PIN Superadmin"
-              className="w-28 px-3 py-1.5 rounded-xl bg-black-700 border border-line text-xs text-text font-headline text-center tracking-widest"
-              title="PIN Superadmin untuk otorisasi"
-            />
-            <button
-              type="button"
-              onClick={() => loadData(selectedBabakId)}
-              className="px-3 py-1.5 rounded-xl bg-black-700 hover:bg-black-600 border border-line text-xs font-headline uppercase text-text"
-            >
-              Verifikasi
-            </button>
+            {authSession ? (
+              <>
+                <span className="px-3 py-1.5 rounded-xl bg-black-700 border border-line text-xs font-headline text-text">
+                  {authSession.nama || 'Superadmin'}
+                </span>
+                {onLogout && (
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="px-3 py-1.5 rounded-xl bg-black-700 hover:bg-red-900/50 border border-line text-xs font-headline uppercase text-muted hover:text-text transition-colors"
+                  >
+                    Keluar
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <span className="text-xs text-muted font-headline uppercase">PIN:</span>
+                <input
+                  type="password"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value)}
+                  placeholder="PIN Superadmin"
+                  className="w-28 px-3 py-1.5 rounded-xl bg-black-700 border border-line text-xs text-text font-headline text-center tracking-widest"
+                  title="PIN Superadmin untuk otorisasi"
+                />
+                <button
+                  type="button"
+                  onClick={() => loadData(selectedBabakId)}
+                  className="px-3 py-1.5 rounded-xl bg-black-700 hover:bg-black-600 border border-line text-xs font-headline uppercase text-text"
+                >
+                  Verifikasi
+                </button>
+              </>
+            )}
           </div>
         </header>
 

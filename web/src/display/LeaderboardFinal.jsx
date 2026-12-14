@@ -1,21 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { Lock, Volume2, VolumeX } from 'lucide-react';
 import Avatar from '../components/Avatar';
+import { LowerThirdBackground } from '../components/LowerThirdRow';
 import { getDisplayLeaderboard, getActiveRound, subscribeToArena } from '../lib/api';
 import { broadcastAudio } from '../lib/audioCues';
 
 const TOP3_STYLES = {
   1: {
-    row: 'bg-gradient-to-r from-[#1E1719] via-[#D4AF37]/15 to-[#1E1719] border-2 border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.2)]',
-    badge: 'bg-[#D4AF37] text-[#1A1214]',
+    glow: 'drop-shadow-[0_0_12px_rgba(212,175,55,0.45)]',
+    rankText: 'text-[#FFE58F]',
   },
   2: {
-    row: 'bg-gradient-to-r from-[#1E1719] via-[#C0C0C0]/15 to-[#1E1719] border-2 border-[#C0C0C0] shadow-[0_0_16px_rgba(192,192,192,0.16)]',
-    badge: 'bg-[#C0C0C0] text-[#1A1214]',
+    glow: 'drop-shadow-[0_0_10px_rgba(226,232,240,0.35)]',
+    rankText: 'text-[#E2E8F0]',
   },
   3: {
-    row: 'bg-gradient-to-r from-[#1E1719] via-[#CD7F32]/15 to-[#1E1719] border-2 border-[#CD7F32] shadow-[0_0_16px_rgba(205,127,50,0.16)]',
-    badge: 'bg-[#CD7F32] text-[#1A1214]',
+    glow: 'drop-shadow-[0_0_10px_rgba(217,119,6,0.35)]',
+    rankText: 'text-[#FDBA74]',
   },
 };
 
@@ -77,70 +78,79 @@ export default function LeaderboardFinal({ roundId = 1 }) {
     return (
       <div
         key={item.participant_id}
-        className={`grid grid-cols-12 items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all relative overflow-hidden ${
-          topStyle
-            ? topStyle.row
-            : isDeathmatch
-            ? 'backdrop-blur-md bg-[#141012]/80 border border-[#3A2A2D]/70 opacity-90'
-            : 'backdrop-blur-md bg-[#141012]/80 border border-[#3A2A2D]'
+        className={`relative w-full h-[60px] flex items-center select-none opacity-100 transition-all ${
+          topStyle ? topStyle.glow : ''
         }`}
       >
-        {/* Pos */}
-        <div className="col-span-1 flex items-center justify-center">
-          <span
-            className={`w-7 h-7 rounded-lg flex items-center justify-center font-headline text-sm font-bold tabular-nums ${
-              topStyle ? topStyle.badge : isDeathmatch ? 'text-muted' : 'text-text'
-            }`}
-          >
-            {item.rank}
-          </span>
-        </div>
+        <LowerThirdBackground />
 
-        {/* Contestant Name, Photo & Dept */}
-        <div className="col-span-9 flex items-center gap-2.5 min-w-0 relative">
-          <Avatar
-            src={item.foto_path}
-            nama={item.nama}
-            id={item.participant_id}
-            size={36}
-            className="shrink-0"
-          />
-          <div className="flex flex-col min-w-0">
-            <span className="font-headline text-sm text-text uppercase truncate">
-              {item.nama}
-            </span>
-            <span className="text-[11px] text-muted truncate">
-              {item.prodi}
+        <div className="relative z-10 w-full h-full flex items-center">
+          {/* Pos inside left gold slot */}
+          <div className="absolute left-[22px] w-[44px] inset-y-0 flex items-center justify-center pointer-events-none">
+            <span
+              className={`font-headline text-base sm:text-lg font-extrabold tabular-nums drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] ${
+                topStyle ? topStyle.rankText : 'text-white'
+              }`}
+            >
+              {item.rank}
             </span>
           </div>
 
-          {/* Stamp DEATHMATCH or Badge LOLOS */}
-          {isDeathmatch ? (
-            <div className="absolute inset-y-0 right-1 flex items-center pointer-events-none select-none z-10">
-              <img
-                src="/assets/stamp-deathmatch.webp"
-                alt="DEATHMATCH"
-                className="h-8 w-auto object-contain drop-shadow-[0_0_10px_rgba(200,16,46,0.5)]"
-                style={{ transform: 'rotate(-4deg)' }}
-              />
-            </div>
-          ) : (
-            <div className="ml-auto hidden xl:flex items-center shrink-0">
-              <img
-                src="/assets/badge-lolos.webp"
-                alt="Lolos"
-                className="h-6 w-auto object-contain opacity-95"
-              />
-            </div>
-          )}
-        </div>
+          {/* Symmetrical Hexagon Avatar centered inside gold hexagon frame */}
+          <div className="absolute left-[90px] top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 pointer-events-none">
+            <Avatar
+              src={item.foto_path}
+              nama={item.nama}
+              id={item.participant_id}
+              size={42}
+              shape="hexagon"
+              className="shrink-0"
+            />
+          </div>
 
-        {/* Kotak Waktu */}
-        <div className="col-span-2 flex justify-center">
-          <div className="w-full py-1 px-2 rounded-lg bg-cell text-cell-ink text-center shadow">
-            <span className="font-headline text-xs sm:text-sm font-bold tabular-nums">
-              {item.waktu_detik ? `${item.waktu_detik}s` : '-'}
-            </span>
+          {/* Right Main Bar Content: Name, Prodi, Stamp/Badge, Score, Time */}
+          <div className="w-full h-full flex items-center pl-[126px] pr-[26px] gap-2">
+            <div className="flex flex-col min-w-0 flex-1">
+              <span className="font-headline text-sm sm:text-[15px] font-bold text-white uppercase truncate tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                {item.nama}
+              </span>
+              <span className="text-[11px] sm:text-xs text-amber-200 font-medium truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                {item.prodi}
+              </span>
+            </div>
+
+            {/* Stamp DEATHMATCH or Badge LOLOS */}
+            {isDeathmatch ? (
+              <div className="shrink-0 flex items-center pointer-events-none select-none z-10 mr-1">
+                <img
+                  src="/assets/deathmatch-display.png"
+                  alt="DEATHMATCH"
+                  className="h-8 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]"
+                />
+              </div>
+            ) : (
+              <div className="shrink-0 flex items-center pointer-events-none select-none z-10 mr-1">
+                <img
+                  src="/assets/lolos-display.png"
+                  alt="LOLOS"
+                  className="h-8 w-auto object-contain opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]"
+                />
+              </div>
+            )}
+
+            {/* Kotak Skor */}
+            <div className="w-16 sm:w-20 shrink-0 flex items-center justify-center border-l border-[#D4AF37]/30 pl-2">
+              <span className="font-headline text-sm sm:text-[15px] font-extrabold tabular-nums text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                {item.skor || '-'}
+              </span>
+            </div>
+
+            {/* Kotak Waktu */}
+            <div className="w-16 sm:w-20 shrink-0 flex items-center justify-center border-l border-[#D4AF37]/30 pl-2">
+              <span className="font-headline text-sm sm:text-[15px] font-extrabold tabular-nums text-amber-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                {item.waktu_detik ? `${item.waktu_detik}s` : '-'}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -219,19 +229,21 @@ export default function LeaderboardFinal({ roundId = 1 }) {
       {/* Main 2-Column Final Grid */}
       <main className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-2 w-full my-auto py-2">
         <section className="flex flex-col gap-1.5 w-full">
-          <div className="grid grid-cols-12 items-center px-3 py-1 font-headline text-xs text-muted uppercase tracking-wider">
-            <span className="col-span-1 text-center font-bold">POS</span>
-            <span className="col-span-9 pl-2">KONTESAN</span>
-            <span className="col-span-2 text-center">WAKTU</span>
+          <div className="relative flex items-center py-1 pl-[126px] pr-[26px] gap-2 font-headline text-xs text-muted uppercase tracking-wider">
+            <span className="absolute left-[22px] w-[44px] text-center font-bold">POS</span>
+            <span className="flex-1 truncate">KONTESAN</span>
+            <span className="w-16 sm:w-20 text-center pl-2">SKOR</span>
+            <span className="w-16 sm:w-20 text-center pl-2">WAKTU</span>
           </div>
           {col1.map(renderRow)}
         </section>
 
         <section className="flex flex-col gap-1.5 w-full">
-          <div className="grid grid-cols-12 items-center px-3 py-1 font-headline text-xs text-muted uppercase tracking-wider">
-            <span className="col-span-1 text-center font-bold">POS</span>
-            <span className="col-span-9 pl-2">KONTESAN</span>
-            <span className="col-span-2 text-center">WAKTU</span>
+          <div className="relative flex items-center py-1 pl-[126px] pr-[26px] gap-2 font-headline text-xs text-muted uppercase tracking-wider">
+            <span className="absolute left-[22px] w-[44px] text-center font-bold">POS</span>
+            <span className="flex-1 truncate">KONTESAN</span>
+            <span className="w-16 sm:w-20 text-center pl-2">SKOR</span>
+            <span className="w-16 sm:w-20 text-center pl-2">WAKTU</span>
           </div>
           {col2.map(renderRow)}
         </section>
