@@ -273,13 +273,13 @@ export default function App() {
         {activeScreen === 'p5-ok' && (
           <div className="relative min-h-screen">
             <IsiJawaban participant={loggedInParticipant} />
-            <PopupHasilBenar rank={1} waktu="11,40" onClose={() => setActiveScreen('p4')} />
+            <PopupHasilBenar participant={loggedInParticipant} rank={1} waktu="11,40" onClose={() => setActiveScreen('p4')} />
           </div>
         )}
         {activeScreen === 'p5-err' && (
           <div className="relative min-h-screen">
             <IsiJawaban participant={loggedInParticipant} />
-            <PopupHasilSalah remainingSeconds={35} onClose={() => setActiveScreen('p4')} />
+            <PopupHasilSalah participant={loggedInParticipant} remainingSeconds={35} onClose={() => setActiveScreen('p4')} />
           </div>
         )}
         {activeScreen === 'p6' && (

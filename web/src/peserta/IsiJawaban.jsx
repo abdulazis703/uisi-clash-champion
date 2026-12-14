@@ -341,6 +341,7 @@ export default function IsiJawaban({
       {/* Popups */}
       {popupState === 'benar' && (
         <PopupHasilBenar
+          participant={participant}
           rank={popupMeta.rank}
           waktu={popupMeta.waktu}
           onClose={() => setPopupState(null)}
@@ -348,6 +349,7 @@ export default function IsiJawaban({
       )}
       {popupState === 'salah' && (
         <PopupHasilSalah
+          participant={participant}
           remainingSeconds={null}
           onClose={() => setPopupState(null)}
         />
